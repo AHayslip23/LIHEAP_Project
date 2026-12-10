@@ -72,6 +72,7 @@ While the app is running, saved code changes appear after clicking **Rerun** in 
 - `app/`: the Streamlit dashboard
   - `Home.py`: entry page (`streamlit run app/Home.py`)
   - `pages/`: one file per dashboard component: `1_Map.py`, `2_Time_Series.py`, `3_Policy_Timeline.py`, `4_Correlation_Explorer.py`, `5_Forecast.py`, `6_Scenario_Analysis.py`, `7_Demographics.py`, `8_Policy_Impact.py`
+  - `assets/`: San Diego Data Science Alliance logo files shown in the sidebar
   - `utils.py`: shared data loading, sidebar filters (program, time period, policy regime, city, zip code) and download buttons
   - `models/`: trained models, created on first run (`scenario_models.joblib`)
   - `train_models.py`: fits the CalFresh and food bank models from `data/Modeling/Predictive_Features.csv` and saves them to `app/models/scenario_models.joblib`
@@ -113,6 +114,12 @@ CENSUS_API_KEY=your_key_here
 - Zip-level LIHEAP data is reliable only for January–July 2023; about 74% of later records lack a zip code.
 
 ## Changelog
+
+**Commit #21: Data Science Alliance logo in the sidebar**
+- Added the San Diego Data Science Alliance logo to the top of the left sidebar on every page, above the page menu and filters. The white "DATA SCIENCE ALLIANCE" logo shows when the sidebar is open and the white "DSA" initials when it is collapsed; both link to datasciencealliance.org.
+- Added `app/assets/` with `DSA_Logo_White_Inline.svg` and `DSA_Logo_White_Initials.svg`, copied from datasciencealliance.org (artwork unchanged; viewBox trimmed to remove empty margins).
+- Added `show_logo()` to `app/utils.py`; `Home.py` and every page call it right after `st.set_page_config`. Scenario Analysis now imports `utils` for this.
+- All 41 checks in `test_dashboard.py` pass.
 
 **Commit #20: Scenario Analysis headline row fits on screen**
 - Made the five headline numbers on Scenario Analysis slightly smaller (1.6rem), with smaller labels and percentages, and let long labels wrap onto two lines so every column can be read.
