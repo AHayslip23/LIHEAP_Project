@@ -85,10 +85,14 @@ area = "the selected zip codes" if zips else "San Diego County"
 md = lambda text: text.replace("$", "\\$")   # stop Markdown reading $ as math
 
 # ---------------------------------------------------------------- headline numbers
-c1, c2, c3, c4 = st.columns(4)
-c1.metric("Estimate with actual enrollment", fmt(summary["baseline_total"]))
+actual_total = table["Actual"].sum()
+c0, c1, c2, c3, c4 = st.columns(5)
+c0.metric(f"What actually happened in {month_label(month)}", fmt(actual_total),
+          help=f"Recorded {program} for the same zip codes the estimates cover.")
+c1.metric("Estimate with actual enrollment", fmt(summary["baseline_total"]),
+          f"{100 * (summary['baseline_total'] / actual_total - 1):+.1f}% vs what happened", delta_color="off")
 c2.metric(f"Estimate with {pct:+d}% enrollment", fmt(summary["scenario_total"]), f"{summary['change_pct']:+.2f}%")
-c3.metric("Difference", fmt(summary["change_total"]))
+c3.metric("Difference", ("+" if summary["change_total"] >= 0 else "−") + fmt(abs(summary["change_total"])))
 c4.metric("Zip codes affected", f"{summary['zips_changed']} of {summary['zips']}")
 
 # ---------------------------------------------------------------- plain-language takeaway

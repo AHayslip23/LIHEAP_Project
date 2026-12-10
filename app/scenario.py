@@ -110,7 +110,7 @@ def run_scenario(bundle, feats, target, month, pct_change, zips=None, changed_zi
         "scenario_total": s,
         "change_total": s - b,
         "change_pct": 100 * (s - b) / b,
-        "zips_changed": int((table["Change"].abs() > 1e-9).sum()),
+        "zips_changed": int((table["Change"].abs() >= 0.5).sum()),
     }
     return table, summary
 
