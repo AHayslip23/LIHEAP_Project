@@ -21,10 +21,22 @@ DATA = APP_DIR.parent / "data"
 
 # ---------------------------------------------------------------- programs and labels
 PROGRAMS = {
-    "LIHEAP": {"col": "LIHEAP", "label": "LIHEAP enrollment (households)", "unit": "households", "color": "#2b6cb0"},
-    "CalFresh": {"col": "CalFresh", "label": "CalFresh benefits ($)", "unit": "$", "color": "#2f855a"},
-    "Food bank": {"col": "FoodBank", "label": "Food bank distribution (lb)", "unit": "lb", "color": "#dd6b20"},
+    "LIHEAP": {"col": "LIHEAP", "label": "LIHEAP enrollment (households)", "unit": "households", "color": "#38499C"},
+    "CalFresh": {"col": "CalFresh", "label": "CalFresh benefits ($)", "unit": "$", "color": "#6B55A0"},
+    "Food bank": {"col": "FoodBank", "label": "Food bank distribution (lb)", "unit": "lb", "color": "#C08A2C"},
 }
+
+# ---------------------------------------------------------------- Data Science Alliance palette
+# Taken from datasciencealliance.org: navy and royal blue base, with periwinkle, sage, lavender and gold accents.
+# Program colours above are deeper shades of the site's blue, lavender and gold so lines stay readable.
+DSA = {"navy": "#192147", "blue": "#38499C", "periwinkle": "#8F99C8", "sage": "#9ABEB0", "lavender": "#A592C7",
+       "gold": "#F0CB8E", "offwhite": "#FBFBFC", "grid": "#ECEEF6", "muted": "#5A6283"}
+
+# Expected direction of each policy (Policy_Events.csv) -> label and colour, used on every page
+EXPECTED = {"increase": ("Expected to Raise Benefits", "#3E8571"),
+            "decrease": ("Expected to Decrease Benefits", "#B5543C"),
+            "uncertain": ("Effect Unclear", "#8F99C8")}
+POLICY_LINE = DSA["navy"]
 PROGRAM_POLICY_NAME = {"LIHEAP": "LIHEAP", "CalFresh": "CalFresh", "Food bank": "FoodBank"}
 
 DEMOGRAPHICS = {
@@ -218,18 +230,28 @@ def sidebar_filters(program=True, multi_program=True, period=True, regime=True, 
             st.caption("The same time period applies on every page.")
         if regime:
             k = _persist("regimes", [])
-            out["regimes"] = st.multiselect("Policy regime (blank = all)", REGIME_NAMES, key=k,
+            out["regimes"] = st.multiselect("Policy regime (select one or more; blank = all)", REGIME_NAMES, key=k,
                                             on_change=_save, args=("regimes",),
-                                            help="Periods between major CalFresh policy changes.")
+                                            placeholder="All regimes. Choose one or more",
+                                            help="Periods between major CalFresh policy changes. You can pick "
+                                                 "several at once; leave it blank to include every regime.")
         if zips:
             all_zips = sorted(p["Zip"].unique())
             cities = sorted(set(load_cities().values()))
             kc = _persist("cities", [])
-            sel_cities = st.multiselect("City (blank = all)", cities, key=kc, on_change=_save, args=("cities",))
+            sel_cities = st.multiselect("City (select one or more; blank = all)", cities, key=kc, on_change=_save,
+                                        args=("cities",), placeholder="All cities. Choose one or more",
+                                        help="You can pick several cities at once; leave it blank to include "
+                                             "every city.")
             kz = _persist("zips", [])
             st.session_state[kz] = [z for z in st.session_state[kz] if z in all_zips]
-            sel_zips = st.multiselect("Zip code (blank = all)", all_zips, key=kz, format_func=zip_label,
-                                      on_change=_save, args=("zips",))
+            sel_zips = st.multiselect("Zip code (select one or more; blank = all)", all_zips, key=kz,
+                                      format_func=zip_label, on_change=_save, args=("zips",),
+                                      placeholder="All zip codes. Choose one or more",
+                                      help="You can pick several zip codes at once. If you also pick cities, the "
+                                           "view includes every zip in those cities plus the zips chosen here.")
+            st.caption("Tip: the regime, city and zip code menus each accept multiple selections. Click the menu "
+                       "again to add more, or click × on a choice to remove it.")
             chosen = set(sel_zips)
             if sel_cities:
                 chosen |= {z for z, c in load_cities().items() if c in sel_cities}
@@ -268,17 +290,55 @@ def download(df: pd.DataFrame, name: str, label="Download this data (CSV)"):
 
 
 def add_policy_lines(fig, events, programs, start, end, row=None):
-    """Draw dotted lines at policy start dates for the chosen programs within the date range."""
+    """Mark policy start dates for the chosen programs within the date range.
+
+    Each date gets a dotted navy line and a numbered badge at the top of the chart; the returned table carries the
+    same numbers ("No.") so the page can print a key under the chart. A legend entry explains the dotted line."""
     ev = events[events["program"].isin(programs)]
     ev = ev[(ev["Start"] >= pd.to_datetime(start)) & (ev["Start"] <= pd.to_datetime(end) + pd.offsets.MonthEnd(0))]
+    ev = ev.drop_duplicates(["policy", "Start"]).sort_values("Start").reset_index(drop=True)
+    ev["No."] = range(1, len(ev) + 1)
     for when, grp in ev.groupby("Start"):
-        name = "; ".join(sorted(set(grp["policy"])))
-        kw = dict(x=when.timestamp() * 1000, line_dash="dot", line_color="#b42318", line_width=1)
+        kw = dict(x=when.timestamp() * 1000, line_dash="dot", line_color=POLICY_LINE, line_width=1.5, opacity=0.7)
         if row is None:
             fig.add_vline(**kw)
         else:
             fig.add_vline(row=row, col=1, **kw)
-    return ev.drop_duplicates(["policy", "Start"])
+        fig.add_annotation(x=when, y=1.0, yref="paper", yanchor="bottom", showarrow=False,
+                           text="<b>" + " · ".join(map(str, grp["No."])) + "</b>", font=dict(size=11, color="white"),
+                           bgcolor=POLICY_LINE, borderpad=2,
+                           hovertext="<br>".join(f"{r['No.']}. {r['policy']} ({month_label(r['start_month'])})"
+                                                 for _, r in grp.iterrows()))
+    if len(ev):
+        import plotly.graph_objects as go
+        fig.add_trace(go.Scatter(x=[None], y=[None], mode="lines", name="Policy change took effect (numbered)",
+                                 line=dict(color=POLICY_LINE, dash="dot", width=1.5), hoverinfo="skip"))
+    return ev
+
+
+ACTUAL_THRESHOLD = 5.0  # % change in the program's monthly average needed to call a direction
+
+
+def actual_impact(panel, program, start_month, window=3, threshold=ACTUAL_THRESHOLD):
+    """What the data shows after a policy took effect.
+
+    Compares the program's average monthly total over the `window` months before the start month with the `window`
+    months from the start month on, using only zip codes with data in both windows (same method as the Policy Impact
+    page). Returns (label, change %, before, after); change is None when there is not enough data."""
+    col = PROGRAMS[program]["col"]
+    start = pd.to_datetime(start_month)
+    before = [(start - pd.DateOffset(months=k)).strftime("%Y-%m") for k in range(window, 0, -1)]
+    after = [(start + pd.DateOffset(months=k)).strftime("%Y-%m") for k in range(window)]
+    b = panel[panel["Month"].isin(before)].groupby("Zip")[col].mean()
+    a = panel[panel["Month"].isin(after)].groupby("Zip")[col].mean()
+    both = pd.concat([b.rename("b"), a.rename("a")], axis=1).dropna()
+    both = both[both["b"] > 0]
+    if both.empty:
+        return "Effect of Policy Change is Unclear", None, None, None
+    pct = 100 * (both["a"].sum() / both["b"].sum() - 1)
+    label = ("Raised Benefits" if pct >= threshold else "Decreased Benefits" if pct <= -threshold
+             else "Effect of Policy Change is Unclear")
+    return label, pct, both["b"].sum(), both["a"].sum()
 
 
 # ---------------------------------------------------------------- statistics (no scipy needed)
@@ -331,8 +391,10 @@ def log_ticks(values, unit=""):
 def style_fig(fig, height=360):
     """Consistent clean look for every chart."""
     fig.update_layout(template="plotly_white", height=height, margin=dict(l=10, r=10, t=40, b=10),
-                      font=dict(size=13), hoverlabel=dict(font_size=13),
+                      font=dict(size=13, family="Barlow, sans-serif", color=DSA["navy"]),
+                      hoverlabel=dict(font_size=13), paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+                      colorway=[PROGRAMS[p]["color"] for p in PROGRAMS] + [DSA["periwinkle"], DSA["sage"]],
                       legend=dict(orientation="h", y=1.08, x=0, title_text=""))
-    fig.update_xaxes(showline=True, linecolor="#cbd5e0", ticks="outside", tickcolor="#cbd5e0")
-    fig.update_yaxes(showline=False, gridcolor="#edf2f7", zeroline=False)
+    fig.update_xaxes(showline=True, linecolor="#D5D9EA", ticks="outside", tickcolor="#D5D9EA")
+    fig.update_yaxes(showline=False, gridcolor=DSA["grid"], zeroline=False)
     return fig

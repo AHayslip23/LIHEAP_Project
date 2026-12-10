@@ -72,7 +72,7 @@ with left:
         b, a = np.polyfit(np.log10(zp["x"]), np.log10(zp["y"]), 1)
         xs = np.logspace(np.log10(zp["x"].min()), np.log10(zp["x"].max()), 50)
         fig.add_trace(go.Scatter(x=xs, y=10 ** (a + b * np.log10(xs)), mode="lines", hoverinfo="skip",
-                                 line=dict(color="#2d3748", dash="dash", width=2)))
+                                 line=dict(color="#192147", dash="dash", width=2)))
     u.style_fig(fig, height=430)
     fig.update_layout(showlegend=False)
     fig.update_xaxes(title=xl, **u.log_ticks(zp["x"]))
@@ -96,7 +96,8 @@ with right:
                                 error_y=dict(type="data", symmetric=False, array=prof["hi"] - prof["r"],
                                              arrayminus=prof["r"] - prof["lo"]),
                                 line_color=u.PROGRAMS[outcome]["color"]))
-    fig2.add_vline(x=lag, line_dash="dot", line_color="#b42318")
+    fig2.add_vline(x=lag, line_dash="dot", line_color=u.DSA["navy"], annotation_text="Selected lag",
+                   annotation_position="top")
     fig2.update_layout(height=430, xaxis=dict(tickvals=[0, 1, 2, 3], title="LIHEAP lag (months)"),
                        yaxis=dict(title=f"{method} correlation", range=[min(0, prof['lo'].min() - 0.05), 1]),
                        margin=dict(t=10))

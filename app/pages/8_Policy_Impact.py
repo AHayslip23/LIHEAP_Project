@@ -29,7 +29,7 @@ after = [(start + pd.DateOffset(months=k)).strftime("%Y-%m") for k in range(wind
 
 affected = events[(events["policy"] == ev["policy"]) & (events["start_month"] == ev["start_month"])]
 st.caption(f"**{ev['policy']}** took effect {u.month_label(ev['start_month'])}. "
-           + " ".join(f"Expected effect on {r.program}: {r.expected_direction} ({r.rationale})."
+           + " ".join(f"Expected effect on {r.program}: {u.EXPECTED[r.expected_direction][0].lower()} ({r.rationale})."
                       for r in affected.itertuples()))
 st.caption(f"Before: {u.month_label(before[0])} – {u.month_label(before[-1])} · "
            f"After: {u.month_label(after[0])} – {u.month_label(after[-1])}")
@@ -90,18 +90,18 @@ for c, p in zip(chart_cols, ok_programs):
     r = res[res["Program"] == p].iloc[0]
     fig = go.Figure()
     fig.add_vrect(x0=pd.to_datetime(before[0]) - pd.Timedelta(days=15), x1=start - pd.Timedelta(days=15),
-                  fillcolor="#a0aec0", opacity=0.12, line_width=0, annotation_text="Before",
+                  fillcolor=u.DSA["periwinkle"], opacity=0.12, line_width=0, annotation_text="Before",
                   annotation_position="top left")
-    fig.add_vrect(x0=start - pd.Timedelta(days=15), x1=x_end - pd.Timedelta(days=15), fillcolor="#f6ad55",
+    fig.add_vrect(x0=start - pd.Timedelta(days=15), x1=x_end - pd.Timedelta(days=15), fillcolor=u.DSA["gold"],
                   opacity=0.12, line_width=0, annotation_text="After", annotation_position="top left")
     fig.add_trace(go.Scatter(x=pd.to_datetime(m.index), y=m, mode="lines+markers", line=dict(color=color, width=2.5),
                              hovertemplate="<b>%{x|%B %Y}</b><br>%{y:,.0f}<extra></extra>"))
     for months_, val, label in ((before, r["Before"], "before avg"), (after, r["After"], "after avg")):
         fig.add_trace(go.Scatter(x=[pd.to_datetime(months_[0]) - pd.Timedelta(days=12),
                                     pd.to_datetime(months_[-1]) + pd.Timedelta(days=12)], y=[val, val], mode="lines",
-                                 line=dict(color="#2d3748", dash="dash", width=2), hoverinfo="skip"))
+                                 line=dict(color=u.DSA["navy"], dash="dash", width=2), hoverinfo="skip"))
     fig.add_annotation(x=pd.to_datetime(after[-1]), y=r["After"], text=f"<b>{r['Change %']:+.1f}%</b>",
-                       showarrow=False, yshift=14, font=dict(size=13, color="#2d3748"))
+                       showarrow=False, yshift=14, font=dict(size=13, color=u.DSA["navy"]))
     u.style_fig(fig, height=330)
     fig.update_layout(title=dict(text=f"<b>{p}</b>", x=0, font=dict(size=15)), showlegend=False)
     n_months = 2 * window + 5

@@ -15,7 +15,7 @@ st.set_page_config(page_title="Scenario Analysis", layout="wide")
 # that have no boundary in Zip_Segments.csv.
 ZIP_INFO_PATH = Path(__file__).resolve().parents[2] / "data" / "Spatial" / "Assistance_Spatial_FUll.csv"
 PROGRAMS = {"CalFresh_Dollars": "CalFresh benefits ($)", "FoodBank_Pounds": "Food bank food (lb)"}
-UP, DOWN = "#2b6cb0", "#dd6b20"   # colorblind-safe blue / orange
+UP, DOWN = "#38499C", "#C08A2C"   # Data Science Alliance blue / gold (colorblind-safe pair)
 
 
 @st.cache_resource(show_spinner="Loading models (the first run trains them, about a minute)...")
@@ -117,7 +117,7 @@ with left:
                   labels={"LIHEAP change %": "Change in LIHEAP enrollment (%)",
                           "Change %": f"Change in estimated {program} (%)"})
     fig.update_yaxes(range=[-lim, lim], zeroline=True, zerolinecolor="#999")
-    fig.add_vline(x=pct, line_dash="dot", line_color="#b42318",
+    fig.add_vline(x=pct, line_dash="dot", line_color="#192147",
                   annotation_text="Your scenario", annotation_position="top")
     st.plotly_chart(fig, width="stretch")
     note = ("The line stays close to zero across the whole range: even doubling or halving enrollment moves the "

@@ -53,7 +53,7 @@ if mapped.empty:
                "January–July 2023, so widen the time period to include those months.")
 else:
     fig = px.choropleth(mapped, geojson=geo, locations="Zip", featureidkey="properties.zip", color="value",
-                        color_continuous_scale="Blues", hover_name="Zip",
+                        color_continuous_scale=["#ECEEF6", u.DSA["periwinkle"], u.DSA["blue"], u.DSA["navy"]], hover_name="Zip",
                         hover_data={"City": True, "value": ":,.1f", "Zip": False}, labels={"value": metric})
     fig.update_geos(fitbounds="locations", visible=False, projection_type="mercator")
     fig.update_traces(marker_line_color="white", marker_line_width=0.5)

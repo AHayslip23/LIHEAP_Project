@@ -73,10 +73,10 @@ with left:
     st.subheader("County total: actual vs predicted")
     fig = go.Figure()
     fig.add_trace(go.Scatter(x=monthly["Date"], y=monthly[target], name="Actual", mode="lines+markers",
-                             line_color="#222"))
+                             line_color=u.DSA["navy"]))
     fig.add_trace(go.Scatter(x=monthly["Date"], y=monthly["Predicted"], name="Model", mode="lines+markers",
                              line=dict(color=u.PROGRAMS[prog]["color"], dash="dash")))
-    fig.add_vline(x=pd.Timestamp("2023-04-01").timestamp() * 1000, line_dash="dot", line_color="#b42318",
+    fig.add_vline(x=pd.Timestamp("2023-04-01").timestamp() * 1000, line_dash="dot", line_color=u.DSA["navy"],
                   annotation_text="Emergency Allotments end", annotation_position="bottom right")
     u.style_fig(fig, height=400)
     fig.update_xaxes(title="Month (2023)", dtick="M1", tickformat="%b", tickangle=0)
@@ -97,9 +97,9 @@ with right:
         hovertemplate="<b>%{text}</b><br>Actual: %{x:,.0f}<br>Predicted: %{y:,.0f}<br>Error: %{customdata[0]:+.1f}%"
                       "<extra></extra>"))
     lim = [this[[target, "Low"]].min().min() * 0.8, this[[target, "High"]].max().max() * 1.2]
-    fig2.add_trace(go.Scatter(x=lim, y=lim, mode="lines", line=dict(color="#4a5568", dash="dot"), hoverinfo="skip"))
+    fig2.add_trace(go.Scatter(x=lim, y=lim, mode="lines", line=dict(color="#5A6283", dash="dot"), hoverinfo="skip"))
     fig2.add_annotation(x=np.log10(lim[0] * 4), y=np.log10(lim[0] * 4), text="perfect prediction",
-                        showarrow=False, textangle=-38, yshift=-14, xshift=14, font=dict(size=11, color="#4a5568"))
+                        showarrow=False, textangle=-38, yshift=-14, xshift=14, font=dict(size=11, color="#5A6283"))
     u.style_fig(fig2, height=400)
     fig2.update_layout(showlegend=False)
     ticks = u.log_ticks(pd.concat([this[target], this["Low"], this["High"]]), unit)

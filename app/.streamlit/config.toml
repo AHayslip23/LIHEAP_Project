@@ -1,0 +1,20 @@
+# Dashboard theme matched to the San Diego Data Science Alliance website (datasciencealliance.org):
+# deep navy text, royal-blue accents, off-white page, soft periwinkle sidebar, Barlow type.
+[theme]
+base = "light"
+primaryColor = "#38499C"
+backgroundColor = "#FBFBFC"
+secondaryBackgroundColor = "#ECEEF6"
+textColor = "#192147"
+linkColor = "#38499C"
+borderColor = "#D5D9EA"
+font = "Barlow:https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap"
+headingFont = "Barlow:https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap"
+chartCategoricalColors = ["#38499C", "#6B55A0", "#C08A2C", "#3E8571", "#8F99C8", "#B5543C"]
+
+[theme.sidebar]
+backgroundColor = "#192147"
+secondaryBackgroundColor = "#2A3566"
+textColor = "#FBFBFC"
+primaryColor = "#F0CB8E"
+borderColor = "#38499C"
