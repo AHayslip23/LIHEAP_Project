@@ -162,7 +162,7 @@ def load_lags() -> pd.DataFrame:
 
 @st.cache_data
 def load_geojson() -> dict:
-    with open(DATA / "Spatial" / "SD_Zipcodes_simplified.geojson") as f:
+    with open(DATA / "Spatial" / "SD_Zipcodes_simplified.geojson", encoding="utf-8") as f:
         return json.load(f)
 
 
