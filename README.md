@@ -77,6 +77,7 @@ While the app is running, saved code changes appear after clicking **Rerun** in 
   - `train_models.py`: fits the CalFresh and food bank models from `data/Modeling/Predictive_Features.csv` and saves them to `app/models/scenario_models.joblib`
   - `scenario.py`: scenario engine that loads those models to predict CalFresh dollars and food bank pounds under a changed LIHEAP enrollment
   - `requirements.txt`: packages for Streamlit Community Cloud
+- `.streamlit/config.toml`: dashboard theme (Data Science Alliance colors and font); a copy in `app/.streamlit/` applies when running from `app/`
 - `test_dashboard.py`: automated check that every dashboard page loads and responds to its filters (`python test_dashboard.py`)
 - `data/`: the CSV, Excel and GeoJSON datasets the notebooks read and write, grouped by source and stage:
   - `LIHEAP/`, `CalFresh/`, `Food Bank/`: raw and cleaned program data
@@ -112,6 +113,55 @@ CENSUS_API_KEY=your_key_here
 - Zip-level LIHEAP data is reliable only for January–July 2023; about 74% of later records lack a zip code.
 
 ## Changelog
+
+**Commit #20: Scenario Analysis headline row fits on screen**
+- Made the five headline numbers on Scenario Analysis slightly smaller (1.6rem), with smaller labels and percentages, and let long labels wrap onto two lines so every column can be read.
+- Added changelog entries for Commits #17 to #20.
+
+**Commit #19: Scenario Analysis compares estimates with what actually happened**
+- Added a **What actually happened** column before the estimates, so the row reads: What actually happened in Aug 2023, Estimate with actual enrollment, Estimate with ±X% enrollment, Difference, Zip codes affected. The "Estimate with actual enrollment" box also shows how far it is from what happened.
+- Difference now shows the sign before the unit (−$487,144 instead of $-487,144).
+- "Zip codes affected" (`app/scenario.py`) now counts only zip codes whose estimate moves by at least $1 or 1 lb, so repeat runs no longer flip between counts because of rounding.
+
+**Commit #18: Policy lists, expected vs actual section and Forecast what-if columns**
+
+*Time Series*
+- Each "Policy changes on this chart" section is now a heading followed by a numbered list, one policy per line in date order, with its month and expected effect.
+
+*Policy Timeline*
+- New **Expected Effect vs Actual Impact** section under the "Policy changes over program totals" table. It explains that Expected Effect is what the policy was expected to do when it was passed and Actual Impact is what the data shows, and lists the rule: +5% or more is Raised Benefits, −5% or more is Decreased Benefits, and anything in between, or no data around the date, is Effect of Policy Change is Unclear.
+- The **Policy details** table now has **Actual Impact** and **Monthly avg: 3 mo before → 3 mo after** columns, worked out for each row's own program.
+
+*Forecast*
+- "What if a zip code had more or fewer LIHEAP enrollees?" now shows four columns under the zip code and household inputs: **What actually happened in Aug 2023**, **Aug 2023 forecast, actual enrollment**, **Aug 2023 forecast, your numbers** and **90% range for your forecast**.
+
+**Commit #17: Data Science Alliance colors, clearer filters, policy markers and demographic groups**
+
+*Color scheme*
+- Added `.streamlit/config.toml` (repository root, with a copy in `app/.streamlit/`) with a theme matched to the San Diego Data Science Alliance website: navy text (#192147), royal-blue accents (#38499C), an off-white page, a navy sidebar with gold highlights, and the Barlow font. The navy sidebar and Barlow font need a recent Streamlit (`pip install -U streamlit`).
+- Program colors are now deeper shades of the DSA blue, lavender and gold (LIHEAP #38499C, CalFresh #6B55A0, food bank #C08A2C). Charts, the map's color scale and the Scenario Analysis increase/decrease colors use the same palette. `app/utils.py` holds it in `DSA`, `EXPECTED` and `POLICY_LINE`.
+
+*Filters (`app/utils.py`)*
+- The policy regime, city and zip code menus now say "select one or more; blank = all", show "Choose one or more" when empty, and have help text. A tip under them explains how to add or remove choices.
+
+*Time Series*
+- The red dotted policy lines are now navy, with a numbered badge on each line, a legend entry ("Policy change took effect") and an info box explaining that a line shows when a policy took effect, not that it caused the change.
+- "Change over the selected period" now shows **Before**, **After** and **Change** under each program (for example, CalFresh Before $32,511,065 in Jan 2020, After $73,821,543 in Aug 2025, +127.1%).
+
+*Policy Timeline*
+- Expected effect labels now read **Effect Unclear**, **Expected to Raise Benefits** and **Expected to Decrease Benefits** on every page.
+- The "Policy changes over program totals" table has a new **Actual Impact** column and a **Monthly avg: 3 mo before → 3 mo after** column. Actual Impact compares the program's average monthly total in the 3 months before a policy with the 3 months starting that month, using the same zip codes in both windows (`actual_impact()` in `app/utils.py`).
+
+*Demographics*
+- New "How the groups are made" section near the top: numbered steps explaining that zip codes are ranked by the chosen measure and cut into equal-sized groups, and that Low/High describe the neighborhood, not the amount of assistance.
+- A dot chart shows every zip code along the measure with dashed lines at the group cut-offs.
+- A table gives each group's range, its median and three example zip codes near the middle of the group. Groups use light-to-dark navy shades, also used in the scatter plot.
+
+*Other pages*
+- Correlation Explorer, Forecast and Scenario Analysis marker lines are navy instead of red, and Policy Impact's before/after shading uses DSA periwinkle and gold.
+
+*Testing*
+- All 41 checks in `test_dashboard.py` pass after each of Commits #17 to #20.
 
 **Commit 15: Documentation**
 - Created documentation folder and included the files "LIHEAP_Dashboard_UserGuide.docx" and "LIHEAP_Dashboard_TechnicalDocumentation.docx"
