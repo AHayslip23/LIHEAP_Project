@@ -113,50 +113,73 @@ fig2.update_yaxes(title=u.PROGRAMS[prog]["label"], rangemode="tozero",
 st.plotly_chart(fig2, width="stretch")
 if prog == "LIHEAP":
     st.caption("LIHEAP zip-level totals exist only for January–July 2023.")
+# Actual impact: the program's monthly average in the 3 months before vs the 3 months from the start month,
+# using all months (not just the selected period) and the zip / city filter.
+zip_panel = u.apply_filters(u.load_panel(), {"zips": f.get("zips")})
+
+
+def impact_cols(rows):
+    """Actual Impact label and before -> after text for each policy row (uses each row's own program)."""
+    labels, changes = [], []
+    for _, r in rows.iterrows():
+        lab, c, b, a = u.actual_impact(zip_panel, r["program"], r["start_month"])
+        un = u.PROGRAMS[r["program"]]["unit"]
+        labels.append(lab + (" (no data)" if c is None else ""))
+        changes.append("No data" if c is None else f"{u.fmt_value(b, un)} → {u.fmt_value(a, un)} ({c:+.1f}%)")
+    return labels, changes
+
+
+ACTUAL_COLOR = {"Raised Benefits": "#3E8571", "Decreased Benefits": "#B5543C"}
+CHANGE_COL = "Monthly avg: 3 mo before → 3 mo after"
+
+
+def _shade(v):
+    c = next((col_ for k, col_ in ACTUAL_COLOR.items() if str(v).startswith(k)), None)
+    return f"color: {c}; font-weight: 600" if c else "color: #5A6283"
+
+
+def _shade_expected(v):
+    c = next((col_ for lab, col_ in DIRECTION.values() if lab == v), None)
+    return f"color: {c}; font-weight: 600" if c and v != DIRECTION["uncertain"][0] else "color: #5A6283"
+
+
 if len(pe):
-    # Actual impact: the program's monthly average in the 3 months before vs the 3 months from the start month,
-    # using all months (not just the selected period) and the zip / city filter.
-    zip_panel = u.apply_filters(u.load_panel(), {"zips": f.get("zips")})
-    impact = [u.actual_impact(zip_panel, prog, m) for m in pe["start_month"]]
-    unit_ = u.PROGRAMS[prog]["unit"]
-    key = pe.assign(
-        When=pe.apply(span_label, axis=1),
-        Effect=pe["expected_direction"].map(lambda d: DIRECTION[d][0]),
-        Change=[("No data" if c is None else
-                 f"{u.fmt_value(b, unit_)} → {u.fmt_value(a, unit_)} ({c:+.1f}%)") for _, c, b, a in impact],
-        Actual=[lab + (" (no data)" if c is None else "") for lab, c, _, _ in impact],
-    )[["No.", "policy", "When", "Effect", "Actual", "Change"]]
-    ACTUAL_COLOR = {"Raised Benefits": "#3E8571", "Decreased Benefits": "#B5543C"}
-
-    def _shade(v):
-        c = next((col_ for k, col_ in ACTUAL_COLOR.items() if str(v).startswith(k)), None)
-        return f"color: {c}; font-weight: 600" if c else "color: #5A6283"
-
-    def _shade_expected(v):
-        c = next((col_ for lab, col_ in DIRECTION.values() if lab == v), None)
-        return f"color: {c}; font-weight: 600" if c and v != DIRECTION["uncertain"][0] else "color: #5A6283"
-
-    key = key.rename(columns={"policy": "Policy", "When": "In effect", "Effect": "Expected Effect",
-                              "Actual": "Actual Impact", "Change": "Monthly avg: 3 mo before → 3 mo after"})
+    actual, change = impact_cols(pe)
+    key = pe.assign(When=pe.apply(span_label, axis=1),
+                    Effect=pe["expected_direction"].map(lambda d: DIRECTION[d][0]), Actual=actual, Change=change)
+    key = key[["No.", "policy", "When", "Effect", "Actual", "Change"]].rename(columns={
+        "policy": "Policy", "When": "In effect", "Effect": "Expected Effect", "Actual": "Actual Impact",
+        "Change": CHANGE_COL})
     st.dataframe(key.style.map(_shade, subset=["Actual Impact"]).map(_shade_expected, subset=["Expected Effect"]),
                  hide_index=True, width="stretch")
-    st.caption(
-        "Numbered badges on the chart match this list. Pick one under “Highlight a policy” to shade its window.  \n"
-        "**Expected Effect** is what the policy was expected to do when it was passed. **Actual Impact** is what the "
-        "data shows: the program's average monthly total in the 3 months before the policy took effect compared "
-        f"with the 3 months starting that month (same zip codes in both windows). A change of +{u.ACTUAL_THRESHOLD:.0f}% "
-        f"or more counts as **Raised Benefits**, −{u.ACTUAL_THRESHOLD:.0f}% or more as **Decreased Benefits**, and "
-        "anything in between, or no data around the date, as **Effect of Policy Change is Unclear**. Policies that "
-        "start in the same month share the same before/after numbers, and seasonal swings can also move the totals, "
-        "so treat this as a first look; the Policy Impact page lets you change the window. "
-        + u.filter_summary({"zips": f.get("zips")}))
+    st.caption("Numbered badges on the chart match this list. Pick one under “Highlight a policy” to shade its "
+               "window. " + u.filter_summary({"zips": f.get("zips")}))
+
+# ---------------------------------------------------------------- expected vs actual explainer
+st.subheader("Expected Effect vs Actual Impact")
+t = f"{u.ACTUAL_THRESHOLD:.0f}"
+st.markdown(
+    "- **Expected Effect** is what the policy was expected to do when it was passed.\n"
+    "- **Actual Impact** is what the data shows: the program's average monthly total in the 3 months before the "
+    "policy took effect, compared with the 3 months starting that month (same zip codes in both windows).\n\n"
+    "**How Actual Impact is decided:**\n\n"
+    f"- A change of **+{t}% or more** counts as **Raised Benefits**.\n"
+    f"- A change of **−{t}% or more** counts as **Decreased Benefits**.\n"
+    "- **Anything in between, or no data around the date,** counts as **Effect of Policy Change is Unclear**.")
+st.caption("Policies that start in the same month share the same before/after numbers, and seasonal swings can also "
+           "move the totals, so treat this as a first look. The Policy Impact page lets you change the window.")
 
 # ---------------------------------------------------------------- table
 st.subheader("Policy details")
-table = ev.assign(expected_direction=ev["expected_direction"].map(lambda d: DIRECTION[d][0]))[
-    ["start_month", "end_month", "program", "policy", "change_type", "expected_direction", "rationale"]] \
-    .sort_values("start_month").rename(columns={
+details = ev.sort_values("start_month")
+d_actual, d_change = impact_cols(details)
+table = details.assign(expected_direction=details["expected_direction"].map(lambda d: DIRECTION[d][0]),
+                       actual=d_actual, change=d_change)[
+    ["start_month", "end_month", "program", "policy", "change_type", "expected_direction", "actual", "change",
+     "rationale"]].rename(columns={
         "start_month": "Effective", "end_month": "Phase-in ends", "program": "Program", "policy": "Policy",
-        "change_type": "Type", "expected_direction": "Expected effect", "rationale": "Why"})
-st.dataframe(table, hide_index=True, width="stretch")
+        "change_type": "Type", "expected_direction": "Expected Effect", "actual": "Actual Impact",
+        "change": CHANGE_COL, "rationale": "Why"})
+st.dataframe(table.style.map(_shade, subset=["Actual Impact"]).map(_shade_expected, subset=["Expected Effect"]),
+             hide_index=True, width="stretch")
 u.download(table, "policy_timeline")

@@ -134,14 +134,15 @@ custom["LIHEAP_lag1_per_1k_HH"] = 1000 * l1 / np.exp(custom["Log_Households"])
 custom["LIHEAPxPoverty"] = l1 * (custom["Poverty_Rate"] - feats["Poverty_Rate"].median())
 custom["LIHEAPxRent"] = l1 * (custom["Median_Rent_k"] - feats["Median_Rent_k"].median())
 p_base, p_new = predict(entry, base).iloc[0], predict(entry, custom).iloc[0]
-r1, r2, r3 = st.columns(3)
-r1.metric(f"{u.month_label(month)} forecast, actual enrollment", u.fmt_value(p_base["pred"], unit))
+r0, r1, r2, r3 = st.columns(4)
+r0.metric(f"What actually happened in {u.month_label(month)}", u.fmt_value(base[target].iloc[0], unit))
+r1.metric(f"{u.month_label(month)} forecast, actual enrollment", u.fmt_value(p_base["pred"], unit),
+          f"{100 * (p_base['pred'] / base[target].iloc[0] - 1):+.1f}% vs what happened", delta_color="off")
 r2.metric(f"{u.month_label(month)} forecast, your numbers", u.fmt_value(p_new["pred"], unit),
-          f"{100 * (p_new['pred'] / p_base['pred'] - 1):+.2f}%")
+          f"{100 * (p_new['pred'] / p_base['pred'] - 1):+.2f}% vs actual-enrollment forecast", delta_color="off")
 r3.metric("90% range for your forecast",
           f"{u.compact(p_new['lower'], unit)} – {u.compact(p_new['upper'], unit)}".replace("$", "\\$"))
-st.caption(f"What actually happened in {u.month_label(month)}: {u.fmt_value(base[target].iloc[0], unit)}. "
-           "Changes are usually small because last month's value matters far more to the model than LIHEAP. "
+st.caption("Changes are usually small because last month's value matters far more to the model than LIHEAP. "
            "For county-wide what-if changes, use the Scenario Analysis page.")
 
 # ---------------------------------------------------------------- table + download

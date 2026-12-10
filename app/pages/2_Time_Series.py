@@ -63,8 +63,8 @@ for p in programs:
                            showarrow=False, font=dict(size=14, color="#5A6283"))
     st.plotly_chart(fig, width="stretch")
     if marked is not None and len(marked):
-        st.caption("**Policy changes on this chart:** " + " · ".join(
-            f"**{r['No.']}.** {r['policy']} ({u.month_label(r['start_month'])}, "
+        st.markdown("**Policy changes on this chart:**\n\n" + "\n".join(
+            f"{r['No.']}. {r['policy']} ({u.month_label(r['start_month'])}, "
             f"{u.EXPECTED[r['expected_direction']][0].lower()})" for _, r in marked.iterrows()).replace("$", "\\$"))
 
 if "LIHEAP" in programs:
