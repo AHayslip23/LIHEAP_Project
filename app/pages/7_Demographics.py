@@ -8,6 +8,7 @@ import streamlit as st
 import utils as u
 
 st.set_page_config(page_title="Demographics", layout="wide")
+u.show_logo()
 st.title("Demographic breakdown")
 st.write("Zip codes are sorted by a neighborhood characteristic you choose (for example, poverty rate) and split "
          "into equal-sized groups such as low, middle and high. Compare how much assistance each group receives per "

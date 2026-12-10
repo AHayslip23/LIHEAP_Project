@@ -8,6 +8,7 @@ import utils as u
 from scenario import load_bundle, load_features, predict
 
 st.set_page_config(page_title="Forecast", layout="wide")
+u.show_logo()
 st.title("Forecast: predicting food assistance from LIHEAP and recent history")
 st.write("The model predicts each zip code's CalFresh benefits or food bank pounds for a month using LIHEAP "
          "enrollment over the previous three months, last month's assistance, and census demographics.")

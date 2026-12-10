@@ -6,6 +6,7 @@ import streamlit as st
 import utils as u
 
 st.set_page_config(page_title="Map", layout="wide")
+u.show_logo()
 st.title("Map: where is assistance concentrated?")
 st.write("Each zip code is shaded by the metric you choose, summarized over the time period in the sidebar. "
          "Darker means more. Hover over a zip code for its numbers.")

@@ -58,6 +58,18 @@ REGIMES = [
 REGIME_NAMES = [r[0] for r in REGIMES]
 
 
+ASSETS = APP_DIR / "assets"
+
+
+def show_logo():
+    """San Diego Data Science Alliance logo at the top of the sidebar, above the page menu.
+
+    The full-name logo shows when the sidebar is open; the DSA initials show when it is collapsed.
+    Both link to datasciencealliance.org. Call once per page, right after st.set_page_config."""
+    st.logo(str(ASSETS / "DSA_Logo_White_Inline.svg"), size="large", link="https://www.datasciencealliance.org",
+            icon_image=str(ASSETS / "DSA_Logo_White_Initials.svg"))
+
+
 def regime_of(month: str) -> str:
     for name, start, end in REGIMES:
         if start <= month <= end:

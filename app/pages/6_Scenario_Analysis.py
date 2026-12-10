@@ -6,10 +6,12 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
+import utils as u
 from scenario import (load_bundle, load_features, observed_liheap_range,
                       run_scenario, sensitivity_curve)
 
 st.set_page_config(page_title="Scenario Analysis", layout="wide")
+u.show_logo()
 
 # Zip -> city lookup. Assistance_Spatial_FUll.csv covers every zip, including the PO-box zips
 # that have no boundary in Zip_Segments.csv.

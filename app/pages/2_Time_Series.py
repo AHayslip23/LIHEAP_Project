@@ -6,6 +6,7 @@ import streamlit as st
 import utils as u
 
 st.set_page_config(page_title="Time Series", layout="wide")
+u.show_logo()
 st.title("Trends over time")
 st.write("Monthly totals for each program. Each program has its own chart because they use different units "
          "(households, dollars, pounds). Hover over a point for the exact value.")

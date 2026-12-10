@@ -3,6 +3,7 @@ import streamlit as st
 import utils as u
 
 st.set_page_config(page_title="LIHEAP & Food Assistance", layout="wide")
+u.show_logo()
 
 st.title("LIHEAP & Food Assistance Dashboard")
 st.write(

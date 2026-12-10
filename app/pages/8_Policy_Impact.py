@@ -7,6 +7,7 @@ import streamlit as st
 import utils as u
 
 st.set_page_config(page_title="Policy Impact", layout="wide")
+u.show_logo()
 st.title("Policy impact: before vs after")
 st.write("Pick a policy change and compare each program's average monthly level in the months before it took "
          "effect with the months after. Only zip codes with data in both windows are counted, so changes in "

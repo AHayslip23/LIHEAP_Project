@@ -6,6 +6,7 @@ import streamlit as st
 import utils as u
 
 st.set_page_config(page_title="Policy Timeline", layout="wide")
+u.show_logo()
 st.title("Policy timeline")
 st.write("Major federal and state policy changes affecting LIHEAP, CalFresh and food banks, with the months each "
          "took effect. The chart below lays the same dates over the program's monthly totals.")

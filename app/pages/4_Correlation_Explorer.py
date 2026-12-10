@@ -7,6 +7,7 @@ import streamlit as st
 import utils as u
 
 st.set_page_config(page_title="Correlation Explorer", layout="wide")
+u.show_logo()
 st.title("Correlation explorer")
 st.write("Do zip codes with more LIHEAP enrollment also receive more food assistance? Pick an outcome and a time "
          "lag (how many months earlier LIHEAP enrollment is measured).")
