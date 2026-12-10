@@ -86,7 +86,14 @@ md = lambda text: text.replace("$", "\\$")   # stop Markdown reading $ as math
 
 # ---------------------------------------------------------------- headline numbers
 actual_total = table["Actual"].sum()
-c0, c1, c2, c3, c4 = st.columns(5)
+# Five metrics share one row, so use a slightly smaller number and let the labels wrap instead of being cut off.
+st.markdown("""<style>
+.st-key-scenario_metrics [data-testid="stMetricValue"] { font-size: 1.6rem; }
+.st-key-scenario_metrics [data-testid="stMetricLabel"] p { font-size: 0.85rem; white-space: normal; }
+.st-key-scenario_metrics [data-testid="stMetricLabel"] div { white-space: normal; overflow: visible; }
+.st-key-scenario_metrics [data-testid="stMetricDelta"] { font-size: 0.8rem; }
+</style>""", unsafe_allow_html=True)
+c0, c1, c2, c3, c4 = st.container(key="scenario_metrics").columns(5)
 c0.metric(f"What actually happened in {month_label(month)}", fmt(actual_total),
           help=f"Recorded {program} for the same zip codes the estimates cover.")
 c1.metric("Estimate with actual enrollment", fmt(summary["baseline_total"]),
