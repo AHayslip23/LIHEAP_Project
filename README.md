@@ -4,12 +4,16 @@ Statistical analysis of how LIHEAP energy-assistance enrollment correlates with 
 
 A San Diego Data Science Alliance project. The final write-up is in [`reports/Correlation_StatisticalReport.pdf`](reports/Correlation_StatisticalReport.pdf).
 
+**Live dashboard:** [https://liheapproject-vpwsxmw8wlptpcquxcczh9.streamlit.app/](https://liheapproject-vpwsxmw8wlptpcquxcczh9.streamlit.app/)
+
 ## Key findings
 
 - LIHEAP enrollment tracks CalFresh dollars closely (Spearman ρ up to 0.70) and food bank pounds moderately (ρ ≈ 0.46).
 - No time lag (0–3 months) is clearly best: LIHEAP marks *where* food assistance is needed more than *when*.
 - Correlations held through every 2023 policy change and when any single month was dropped.
-- Per household, correlations fall by 0.10–0.20 but stay moderate; the food bank link holds only in high-poverty zip codes.
+- Per household, correlations fall by 0.10–0.20 but stay moderate (ρ ≈ 0.5 for CalFresh, ≈ 0.35 for food bank).
+- The food bank link is absent in the lowest-poverty zip codes and appears in middle- and high-poverty ones; the CalFresh link appears in every poverty group and is strongest in the highest-poverty zip codes.
+- For month-ahead forecasts, last month's value is the strongest predictor and adding LIHEAP does not improve accuracy.
 
 ## Pipeline
 
@@ -34,6 +38,11 @@ Run the notebooks in `notebooks/` in this order, with `notebooks/` as the workin
 
 Output paths are relative to `data/`.
 
+Two supplementary notebooks sit alongside the pipeline:
+
+- `Predictive_Modeling_Revised.ipynb`: a revised feature-engineering version of step 14. It reads the same inputs and writes the same `Modeling/Predictive_Features.csv` and `Modeling/Feature_Dictionary.csv`, so running it replaces step 14's outputs.
+- `Model_Validation.ipynb`: time-aware cross-validation, a held-out test and policy sensitivity checks for the forecasting models. It reads `Modeling/Predictive_Features.csv` and writes no files.
+
 After step 14, the dashboard in `app/` can be started (see below). It trains its forecasting models from `data/Modeling/Predictive_Features.csv` the first time it runs.
 
 ## Running the dashboard
@@ -50,7 +59,7 @@ The interactive Streamlit dashboard lives in `app/`. Requires Python 3.12 (3.10+
    ```
 3. Start the app:
    ```
-   streamlit run app/Home.py
+   python -m streamlit run app/Home.py
    ```
 4. Your browser opens at http://localhost:8501. If it doesn't, paste that address in. Pages are listed in the left sidebar.
 5. Stop the app with **Ctrl + C** in the terminal.
@@ -63,12 +72,13 @@ While the app is running, saved code changes appear after clicking **Rerun** in 
 - `'streamlit' is not recognized`: Streamlit is not installed in this Python; run step 2 or use `python -m streamlit run app/Home.py`.
 - `ModuleNotFoundError: No module named 'scenario'`: start the app from `app/Home.py`, not from a file in `app/pages/`.
 - `FileNotFoundError` for a CSV: run the command from the repository root and check that `data/Modeling/Predictive_Features.csv` exists.
+- **Deploy** button says "The app's code is not connected to a remote GitHub repository": the running app is a copy outside this repository. Stop every running Streamlit (Ctrl + C), `cd` into `LIHEAP_Project`, start the app again and check that the browser is on the new `localhost:8501` tab. In VS Code, use **File > Open Folder** on `LIHEAP_Project` so terminals start in the repository. You can also skip the button and deploy from share.streamlit.io (below).
 
-**Deploying to Streamlit Community Cloud:** at share.streamlit.io choose **Create app**, select this repository and branch `main`, set the main file path to `app/Home.py`, and set Python 3.12 under Advanced settings. Packages come from `app/requirements.txt`; the first visit after each deploy trains the models.
+**Deploying to Streamlit Community Cloud:** the dashboard is live at https://liheapproject-vpwsxmw8wlptpcquxcczh9.streamlit.app/. To deploy it again, at share.streamlit.io choose **Create app**, select this repository and branch `main`, set the main file path to `app/Home.py` (with a forward slash, even on Windows), and set Python 3.12 under Advanced settings (it defaults to a newer version). Packages come from `app/requirements.txt`, which requires Streamlit 1.50 or later; the first visit after each deploy trains the models. Every push to `main` redeploys the live app automatically.
 
 ## Repository layout
 
-- `notebooks/`: the 14 analysis notebooks (run with `notebooks/` as the working directory)
+- `notebooks/`: the 14 pipeline notebooks plus `Predictive_Modeling_Revised.ipynb` and `Model_Validation.ipynb` (run with `notebooks/` as the working directory)
 - `app/`: the Streamlit dashboard
   - `Home.py`: entry page (`streamlit run app/Home.py`)
   - `pages/`: one file per dashboard component: `1_Map.py`, `2_Time_Series.py`, `3_Policy_Timeline.py`, `4_Correlation_Explorer.py`, `5_Forecast.py`, `6_Scenario_Analysis.py`, `7_Demographics.py`, `8_Policy_Impact.py`
@@ -79,6 +89,7 @@ While the app is running, saved code changes appear after clicking **Rerun** in 
   - `scenario.py`: scenario engine that loads those models to predict CalFresh dollars and food bank pounds under a changed LIHEAP enrollment
   - `requirements.txt`: packages for Streamlit Community Cloud
 - `.streamlit/config.toml`: dashboard theme (Data Science Alliance colors and font); a copy in `app/.streamlit/` applies when running from `app/`
+- `.devcontainer/devcontainer.json`: GitHub Codespaces / VS Code dev container that opens `README.md` and `app/Home.py` and starts the dashboard on port 8501
 - `test_dashboard.py`: automated check that every dashboard page loads and responds to its filters (`python test_dashboard.py`)
 - `data/`: the CSV, Excel and GeoJSON datasets the notebooks read and write, grouped by source and stage:
   - `LIHEAP/`, `CalFresh/`, `Food Bank/`: raw and cleaned program data
@@ -114,6 +125,31 @@ CENSUS_API_KEY=your_key_here
 - Zip-level LIHEAP data is reliable only for January–July 2023; about 74% of later records lack a zip code.
 
 ## Changelog
+
+**Commit #24: Dashboard conclusions match the data** (`860a045`)
+- Checked every key finding against the data the app uses and corrected the ones that overstated it:
+  - Correlation finding now adds that part of the link reflects zip code size: per household, ρ ≈ 0.5 for CalFresh and ≈ 0.35 for food bank.
+  - Poverty-group finding reworded. With zip codes split into poverty thirds, the food bank link is −0.04 / 0.44 / 0.57 (low / middle / high), so it is absent in low-poverty zips rather than limited to high-poverty ones. The CalFresh link (0.54 / 0.51 / 0.70) is present in every group and strongest in high-poverty zips, not "similar across groups".
+  - Forecast finding now says adding LIHEAP does not improve accuracy. In time-ordered cross-validation the CalFresh model's log error is 0.256 without LIHEAP and 0.288 with it; food bank is 0.314 vs 0.316. On the held-out months, repeating last month's CalFresh value (3.4% error) beat the model (7.2%).
+- Home page disclaimer now lists the models' actual inputs: LIHEAP enrollment over the previous three months, last month's CalFresh dollars or food bank pounds, and zip-code demographics.
+- Applied the same corrections to the Demographics page's "About this view" note and the Forecast page's "How good is it?" box.
+- The CalFresh drop when Emergency Allotments ended (39%, $109.3M in March 2023 to $66.7M in April 2023) was confirmed and left unchanged.
+- All 41 checks in `test_dashboard.py` pass.
+
+**Commit #23: Forecast model disclaimer on the home page** (`ad969a0`)
+- Added an **About the forecast models** section between Filters and Key findings, listing the random forest model for CalFresh dollars, the linear regression model for food bank pounds, and the February–August 2023 training window, which reflects the limits of the zip-level LIHEAP data.
+
+**Commit #22: Model validation and revised predictive modeling notebooks** (`bbe89e8`)
+- Added `notebooks/Model_Validation.ipynb` and `notebooks/Predictive_Modeling_Revised.ipynb`, recovered from the pre-repository project folder. Both already use the `../data/<subfolder>/` paths.
+
+**Streamlit Community Cloud deployment** (`806d487`)
+- `app/requirements.txt` now requires `streamlit>=1.50`, because the app uses `st.logo(size=...)`, `width="stretch"` buttons and the sidebar theme. Removed the scikit-learn version-pin comment, since the app retrains its models when versions differ.
+- `load_geojson()` in `app/utils.py` reads the zip boundaries as UTF-8, so the map loads the same on Windows and Linux.
+- `.gitignore` now excludes virtual environment folders (`.venv/`, `venv/`).
+- Deployed the dashboard to Streamlit Community Cloud with main file `app/Home.py` and Python 3.12. The local **Deploy** button failed because the app had been started from an old copy outside the repository; see Troubleshooting.
+
+**Dev container** (`0e75185`)
+- Added `.devcontainer/devcontainer.json` for GitHub Codespaces and VS Code dev containers.
 
 **Commit #21: Data Science Alliance logo in the sidebar**
 - Added the San Diego Data Science Alliance logo to the top of the left sidebar on every page, above the page menu and filters. The white "DATA SCIENCE ALLIANCE" logo shows when the sidebar is open and the white "DSA" initials when it is collapsed; both link to datasciencealliance.org.
