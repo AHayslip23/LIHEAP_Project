@@ -65,9 +65,9 @@ k4.metric("“Same as last month” error", f"{TEST_RESULTS[target]['naive']:.1f
           help="A simple benchmark: predict each zip's value as last month's value.")
 st.info(f"**How good is it?** On months it had not seen, the {entry['model_name']} model was off by about "
         f"{TEST_RESULTS[target]['model']:.0f}% per zip code, compared with {TEST_RESULTS[target]['naive']:.0f}% for "
-        "simply repeating last month's value. Last month's value carries most of the prediction; LIHEAP enrollment adds "
-        "a little for CalFresh and almost nothing for food bank. Use these forecasts as a cross-check, not a replacement "
-        "for recent actuals.")
+        "simply repeating last month's value. Last month's value carries most of the prediction, and adding LIHEAP "
+        "enrollment does not improve accuracy for either program. Use these forecasts as a cross-check, not a "
+        "replacement for recent actuals.")
 
 left, right = st.columns(2)
 with left:

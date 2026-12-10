@@ -48,10 +48,10 @@ st.write("Each page's sidebar has filters for **program type**, **time period**,
 st.subheader("About the forecast models")
 st.info(
     "**Disclaimer:** The Forecast models were built with the following strategies:\n\n"
-    "1. A **random forest regression** model with LIHEAP data as the input variables and **CalFresh dollars** as the "
-    "target variable.\n"
-    "2. A **linear regression** model with LIHEAP data as the input variables and **food bank pounds** as the target "
-    "variable.\n"
+    "1. A **random forest regression** model with **CalFresh dollars** as the target variable. Inputs: LIHEAP "
+    "enrollment over the previous three months, last month's CalFresh dollars, and zip-code demographics.\n"
+    "2. A **linear regression** model with **food bank pounds** as the target variable. Inputs: LIHEAP enrollment "
+    "over the previous three months, last month's food bank pounds, and zip-code demographics.\n"
     "3. The data captured in each model runs from **February 2023 – August 2023** to account for the limitations "
     "associated with the LIHEAP data capture."
 )
@@ -59,10 +59,13 @@ st.info(
 st.subheader("Key findings")
 st.markdown(
     "- LIHEAP enrollment tracks CalFresh dollars closely (Spearman ρ ≈ 0.64–0.70) and food bank pounds moderately "
-    "(ρ ≈ 0.46). It shows **where** food assistance is needed more than **when** it will rise.\n"
-    "- The food bank link holds mainly in high-poverty zip codes; the CalFresh link is similar across groups.\n"
+    "(ρ ≈ 0.46). Part of this reflects zip code size: per household, the links are weaker (ρ ≈ 0.5 for CalFresh, "
+    "≈ 0.35 for food bank). LIHEAP shows **where** food assistance is needed more than **when** it will rise.\n"
+    "- The food bank link is absent in the lowest-poverty zip codes and appears in middle- and high-poverty ones. "
+    "The CalFresh link appears in every poverty group and is strongest in the highest-poverty zip codes.\n"
     "- CalFresh benefits fell about 39% county-wide when Emergency Allotments ended in April 2023.\n"
-    "- For month-ahead forecasts, last month's value is the strongest predictor; LIHEAP adds little on top of it.")
+    "- For month-ahead forecasts, last month's value is the strongest predictor; adding LIHEAP does not improve "
+    "accuracy. For CalFresh, simply repeating last month's value was more accurate than the model on held-out months.")
 
 st.subheader("Data sources")
 st.markdown(
