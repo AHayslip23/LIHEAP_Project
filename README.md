@@ -107,6 +107,7 @@ While the app is running, saved code changes appear after clicking **Rerun** in 
   - `Policy_Changes_Inventory.pdf`, `Policy_Impact_Assessment.pdf`, `Policy_Timeline_Visualization.pdf`, `External_Factors_Log.pdf`: policy context
   - `TimeLag_Methodology.pdf`: time-lag approach
   - `Geographic_Disparity_Report.pdf`, `Spatial_Maps_Export.pdf`: spatial analysis and maps
+  - `LIHEAP_Food_Assistance_Findings.pdf`: findings presentation (14 slides: method, findings, conclusions, next steps and a two-slide appendix of detailed test results)
 
 ## Setup
 
@@ -126,7 +127,18 @@ CENSUS_API_KEY=your_key_here
 
 ## Changelog
 
-**Commit #24: Dashboard conclusions match the data** (`860a045`)
+**Commit #24: Findings slide deck added to `reports/`** (`5c58be2`)
+- Added `reports/LIHEAP_Food_Assistance_Findings.pdf`, a PDF export of the "LIHEAP and Food Assistance Findings" Google Slides deck (14 slides).
+- Order: title and roadmap; steps 1–4 (cleaning, merging, context, the five tests); step 5 (dashboard); three findings slides (LIHEAP vs CalFresh, food bank link by poverty, hot and cold spots); conclusions; next steps; Appendix A and B with every coefficient, sample size and p-value.
+- Main revisions before export:
+  - Findings slides rewritten around what each result means for outreach: LIHEAP shows where food need is, not when it will rise; the food bank link holds only in high-poverty zip codes; CalFresh shows no significant differences by demographic group.
+  - Step 2 now gives the unmappable LIHEAP records as a count: 13,961 of 18,940 (74%), of which 13,854 have no zip code and 107 fall outside the county.
+  - Step 4 cut to one slide listing each method and the question it answers; the detailed results moved to the appendix so each finding is stated once in the main deck.
+  - Conclusions slide rebuilt as four aligned cards (CalFresh link, food bank link by poverty, where not when, hot spots) with a bottom-line band; the forecast figure was removed as not relevant.
+  - Hot-spot map: all five hot spots numbered, the three low outliers (Alpine, Pine Valley, Palomar Mountain) labeled, all 14 no-data zip codes labeled ND1–ND14, and a "No data" key added. Five ND labels (ND2, ND5, ND7, ND10, ND12) were missing from the exported map image because `Spatial_Analysis.ipynb` draws labels inside the urban zoom box only on its detail panel; they were placed on the slide from the zip boundaries in `data/Spatial/SD_Zipcodes.geojson`.
+  - Next steps now cover the zip code gaps in both LIHEAP (107 zip codes) and food bank (63) data.
+
+**Dashboard conclusions match the data** (`860a045`)
 - Checked every key finding against the data the app uses and corrected the ones that overstated it:
   - Correlation finding now adds that part of the link reflects zip code size: per household, ρ ≈ 0.5 for CalFresh and ≈ 0.35 for food bank.
   - Poverty-group finding reworded. With zip codes split into poverty thirds, the food bank link is −0.04 / 0.44 / 0.57 (low / middle / high), so it is absent in low-poverty zips rather than limited to high-poverty ones. The CalFresh link (0.54 / 0.51 / 0.70) is present in every group and strongest in high-poverty zips, not "similar across groups".
