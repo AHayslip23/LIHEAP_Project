@@ -45,6 +45,17 @@ st.write("Each page's sidebar has filters for **program type**, **time period**,
          "**zip code**. Your choices carry over when you switch pages, and every page has a **Download** button for "
          "the data behind its charts.")
 
+st.subheader("About the forecast models")
+st.info(
+    "**Disclaimer:** The Forecast models were built with the following strategies:\n\n"
+    "1. A **random forest regression** model with LIHEAP data as the input variables and **CalFresh dollars** as the "
+    "target variable.\n"
+    "2. A **linear regression** model with LIHEAP data as the input variables and **food bank pounds** as the target "
+    "variable.\n"
+    "3. The data captured in each model runs from **February 2023 – August 2023** to account for the limitations "
+    "associated with the LIHEAP data capture."
+)
+
 st.subheader("Key findings")
 st.markdown(
     "- LIHEAP enrollment tracks CalFresh dollars closely (Spearman ρ ≈ 0.64–0.70) and food bank pounds moderately "
