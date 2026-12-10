@@ -105,6 +105,3 @@ for c, p in zip(cols, programs):
               f"**Change:** {'+' if diff >= 0 else '−'}{u.fmt_value(abs(diff), unit)} ({pct:+.1f}%)"
               .replace("$", "\\$"))
 st.caption(u.filter_summary(f))
-
-out = monthly[["Month"] + [u.PROGRAMS[p]["col"] for p in programs] + [f"{u.PROGRAMS[p]['col']}_zips" for p in programs]]
-u.download(out, "time_series_monthly_totals")

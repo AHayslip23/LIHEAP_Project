@@ -136,4 +136,3 @@ if zip_rows:
         f"Before, monthly avg ({unit})": st.column_config.NumberColumn(format="localized"),
         f"After, monthly avg ({unit})": st.column_config.NumberColumn(format="localized"),
         "Change %": st.column_config.NumberColumn(format="%+.1f%%")})
-    u.download(zr, f"policy_impact_{ev['start_month']}")

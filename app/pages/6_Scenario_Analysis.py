@@ -155,7 +155,7 @@ with right:
     st.caption("Each bar is a zip code's estimated change. Small moves in the opposite direction "
                "are model noise, not evidence that more LIHEAP enrollment reduces assistance.")
 
-# ---------------------------------------------------------------- table + download
+# ---------------------------------------------------------------- table
 st.subheader("Results by zip code")
 show = pd.DataFrame({
     "Zip code": table["Zip Code"],
@@ -168,9 +168,6 @@ show = pd.DataFrame({
 money = "${:,.0f}" if is_dollars else "{:,.0f}"
 st.dataframe(show.style.format({c: money for c in show.columns[2:5]} | {"Difference %": "{:+.2f}%"}),
              width="stretch", hide_index=True)
-full = table.assign(City=table["Zip Code"].map(cities).fillna(""))
-st.download_button("Download full results (CSV)", full.to_csv(index=False).encode(),
-                   file_name=f"scenario_{target}_{month}_{pct:+d}pct.csv", mime="text/csv")
 
 with st.expander("How this works"):
     st.markdown(
@@ -179,7 +176,7 @@ with st.expander("How this works"):
         "- **Inputs:** each zip code's LIHEAP enrollment over the previous three months, last month's "
         f"{program}, and census demographics (poverty, unemployment, rent, household count).\n"
         "- **Scenario:** every LIHEAP input is multiplied by (1 + your % / 100); all other inputs keep their real values.\n"
-        "- **Uncertainty:** the 90% range in the downloaded file comes from the model's errors on months it had "
+        "- **Uncertainty:** the model's 90% ranges (shown on the Forecast page) come from the model's errors on months it had "
         "not seen (split-conformal intervals).\n"
         "- **Limits:** the model was trained on February–August 2023 only. It shows how sensitive the model is "
         "to LIHEAP, not a measured causal effect of enrolling more households."

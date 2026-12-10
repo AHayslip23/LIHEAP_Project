@@ -185,7 +185,6 @@ st.dataframe(show, hide_index=True, width="stretch",
              column_config={**{c: st.column_config.NumberColumn(format="%.1f") for c in show.columns[2:]},
                             "Households": st.column_config.NumberColumn(format="localized")})
 st.caption(f"{len(sub)} zip codes · " + u.filter_summary(f))
-u.download(z.drop(columns=["Zip label"]), f"demographic_groups_{demo}")
 
 with st.expander("About this view"):
     st.markdown(

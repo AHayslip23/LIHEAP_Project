@@ -126,6 +126,3 @@ with st.expander("Zip codes where LIHEAP and assistance move together most (from
     st.dataframe(rank, hide_index=True, width="stretch")
     st.caption("Each zip has only 5–6 months, so individual zip correlations are noisy; treat this as a list for "
                "closer review.")
-
-u.download(d[["Zip", "City", "Month", "Regime", f"LIHEAP_lag{lag}", ycol, "Total_Households", "x", "y"]]
-           .rename(columns={"x": "x_plotted", "y": "y_plotted"}), f"correlation_{outcome}_lag{lag}")

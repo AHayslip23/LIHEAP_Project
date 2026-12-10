@@ -183,4 +183,3 @@ table = details.assign(expected_direction=details["expected_direction"].map(lamb
         "change": CHANGE_COL, "rationale": "Why"})
 st.dataframe(table.style.map(_shade, subset=["Actual Impact"]).map(_shade_expected, subset=["Expected Effect"]),
              hide_index=True, width="stretch")
-u.download(table, "policy_timeline")

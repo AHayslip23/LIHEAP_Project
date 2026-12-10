@@ -146,7 +146,7 @@ r3.metric("90% range for your forecast",
 st.caption("Changes are usually small because last month's value matters far more to the model than LIHEAP. "
            "For county-wide what-if changes, use the Scenario Analysis page.")
 
-# ---------------------------------------------------------------- table + download
+# ---------------------------------------------------------------- table
 st.subheader("Predictions by zip code")
 table = this[["Zip Code", "Zip label", target, "Predicted", "Low", "High", "Error %"]].rename(columns={
     "Zip label": "Zip code (city)", target: "Actual", "Low": "90% range low", "High": "90% range high"}) \
@@ -157,4 +157,3 @@ table = table.rename(columns={c: f"{c} ({unit})" for c in money_cols})
 st.dataframe(table, hide_index=True, width="stretch",
              column_config={**{f"{c} ({unit})": st.column_config.NumberColumn(format="localized") for c in money_cols},
                             "Error %": st.column_config.NumberColumn(format="%+.1f%%")})
-u.download(rows[["Zip Code", "Month_Year", target, "Predicted", "Low", "High"]], f"forecast_{target}")

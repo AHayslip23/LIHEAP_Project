@@ -83,7 +83,7 @@ While the app is running, saved code changes appear after clicking **Rerun** in 
   - `Home.py`: entry page (`streamlit run app/Home.py`)
   - `pages/`: one file per dashboard component: `1_Map.py`, `2_Time_Series.py`, `3_Policy_Timeline.py`, `4_Correlation_Explorer.py`, `5_Forecast.py`, `6_Scenario_Analysis.py`, `7_Demographics.py`, `8_Policy_Impact.py`
   - `assets/`: San Diego Data Science Alliance logo files shown in the sidebar
-  - `utils.py`: shared data loading, sidebar filters (program, time period, policy regime, city, zip code) and download buttons
+  - `utils.py`: shared data loading, sidebar filters (program, time period, policy regime, city, zip code) and shared helpers
   - `models/`: trained models, created on first run (`scenario_models.joblib`)
   - `train_models.py`: fits the CalFresh and food bank models from `data/Modeling/Predictive_Features.csv` and saves them to `app/models/scenario_models.joblib`
   - `scenario.py`: scenario engine that loads those models to predict CalFresh dollars and food bank pounds under a changed LIHEAP enrollment
@@ -126,6 +126,12 @@ CENSUS_API_KEY=your_key_here
 - Zip-level LIHEAP data is reliable only for January–July 2023; about 74% of later records lack a zip code.
 
 ## Changelog
+
+**Commit #25: CSV download buttons removed from the dashboard**
+- Removed the "Download this data (CSV)" button from all eight pages: Map, Time Series, Policy Timeline, Correlation Explorer, Forecast, Scenario Analysis, Demographics and Policy Impact. Scenario Analysis also loses its "Download full results (CSV)" button.
+- Removed the shared `download()` helper from `app/utils.py` and, on Time Series, the table that existed only to feed the button.
+- Scenario Analysis "How this works": the uncertainty note now points to the 90% ranges on the Forecast page instead of the downloaded file.
+- Data tables, charts and filters are unchanged; all 41 dashboard tests pass.
 
 **Commit #24: Findings slide deck added to `reports/`** (`5c58be2`)
 - Added `reports/LIHEAP_Food_Assistance_Findings.pdf`, a PDF export of the "LIHEAP and Food Assistance Findings" Google Slides deck (14 slides).

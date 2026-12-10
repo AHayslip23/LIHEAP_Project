@@ -296,11 +296,6 @@ def filter_summary(f) -> str:
     return " · ".join(parts)
 
 
-def download(df: pd.DataFrame, name: str, label="Download this data (CSV)"):
-    st.download_button(label, df.to_csv(index=False).encode(), file_name=f"{name}.csv", mime="text/csv",
-                       key=f"dl_{name}")
-
-
 def add_policy_lines(fig, events, programs, start, end, row=None):
     """Mark policy start dates for the chosen programs within the date range.
 

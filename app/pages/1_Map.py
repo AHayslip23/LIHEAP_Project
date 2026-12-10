@@ -81,7 +81,6 @@ if f["zips"]:
     table["In your filter"] = table["Zip"].isin(f["zips"])
 st.dataframe(table, width="stretch", hide_index=True,
              column_config={metric: st.column_config.NumberColumn(format="%.1f")})
-u.download(table, "map_values_by_zip")
 
 with st.expander("About this map"):
     st.markdown(
