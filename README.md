@@ -90,6 +90,7 @@ While the app is running, saved code changes appear after clicking **Rerun** in 
   - `requirements.txt`: packages for Streamlit Community Cloud
 - `.streamlit/config.toml`: dashboard theme (Data Science Alliance colors and font); a copy in `app/.streamlit/` applies when running from `app/`
 - `.devcontainer/devcontainer.json`: GitHub Codespaces / VS Code dev container that opens `README.md` and `app/Home.py` and starts the dashboard on port 8501
+- `documentation/`: `LIHEAP_Dashboard_TechnicalDocumentation.docx` (code location, architecture, data pipeline, dependencies, deployment, testing, known issues) and `LIHEAP_Dashboard_UserGuide.docx`
 - `test_dashboard.py`: automated check that every dashboard page loads and responds to its filters (`python test_dashboard.py`)
 - `data/`: the CSV, Excel and GeoJSON datasets the notebooks read and write, grouped by source and stage:
   - `LIHEAP/`, `CalFresh/`, `Food Bank/`: raw and cleaned program data
@@ -127,7 +128,18 @@ CENSUS_API_KEY=your_key_here
 
 ## Changelog
 
-**Commit #25: CSV download buttons removed from the dashboard**
+**Commit #26: Technical documentation updated for the December 9–10 dashboard changes**
+- Updated `documentation/LIHEAP_Dashboard_TechnicalDocumentation.docx` from Commit #12 to Commit #25 (now 9 pages):
+  - **Repository layout:** added `app/assets/`, `.streamlit/config.toml`, `.devcontainer/devcontainer.json` and `documentation/`; the `utils.py` row lists the DSA palette, `show_logo()`, `add_policy_lines()` and `actual_impact()` and no longer mentions the CSV download helper; lists the two optional notebooks, the findings deck and 41 test checks.
+  - **Architecture:** new notes on the theme and logo, and on the written findings (Home, Demographics, Forecast) being fixed text that must be updated by hand.
+  - **Data pipeline:** notes on `Predictive_Modeling_Revised.ipynb` and `Model_Validation.ipynb`, how Actual Impact is calculated (3 months before vs 3 months from the start month, ±5% threshold), and a refresh step for updating the written findings.
+  - **Dependencies and deployment:** explains the `streamlit>=1.50` requirement, adds a GitHub Codespaces / dev container section and a tip on the local Deploy button error.
+  - **Known issues:** four new rows: Actual Impact is a before/after comparison; the dev container installs only Streamlit; Streamlit older than 1.50 loses the theme; tables can still be downloaded from Streamlit's hover toolbar.
+  - **New Section 9, "Dashboard changes, 9–10 December 2026":** one bullet per commit from #17 to #25.
+- Known issue found while updating: `.devcontainer/devcontainer.json` installs from `requirements.txt` at the repository root, but the file is in `app/`, so a Codespace gets only Streamlit and the pages fail to import plotly and scikit-learn. Workaround: run `pip install -r app/requirements.txt` in the container.
+- Not yet updated: Commit #13's changes (shared time period, quick-pick buttons) in the technical documentation, and the user guide (`LIHEAP_Dashboard_UserGuide.docx`), whose screenshots still show the old colors.
+
+**Commit #25: CSV download buttons removed from the dashboard** (`2839d42`)
 - Removed the "Download this data (CSV)" button from all eight pages: Map, Time Series, Policy Timeline, Correlation Explorer, Forecast, Scenario Analysis, Demographics and Policy Impact. Scenario Analysis also loses its "Download full results (CSV)" button.
 - Removed the shared `download()` helper from `app/utils.py` and, on Time Series, the table that existed only to feed the button.
 - Scenario Analysis "How this works": the uncertainty note now points to the 90% ranges on the Forecast page instead of the downloaded file.
