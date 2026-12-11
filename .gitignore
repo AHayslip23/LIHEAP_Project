@@ -12,6 +12,8 @@ Assistance_Spatial.geojson
 LIHEAP_2023_2025.csv
 LIHEAP_standardized.csv
 missing_or_invalid_zip.csv
+# Raw monthly LIHEAP Power BI exports (record-level; one row per pledge, some with client emails)
+data/LIHEAP/LIHEAP - *.csv
 
 # Trained dashboard models (rebuilt automatically on first run)
 app/models/*.joblib
