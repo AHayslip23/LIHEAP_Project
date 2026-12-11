@@ -128,12 +128,39 @@ CENSUS_API_KEY=your_key_here
 
 ## Changelog
 
-**Commit #30: Raw LIHEAP exports removed from the repository**
-- The 36 monthly LIHEAP exports added in Commit 27 are record-level pledge data (one file also has client email addresses), so they were removed from the whole git history with `git filter-branch` and the branch was force-pushed. Commits 27 to 29 have new hashes.
-- `.gitignore` now excludes `data/LIHEAP/LIHEAP - *.csv`. The files stay in `data/LIHEAP/` on the analysis computer, so `Data Cleaning LIHEAP.ipynb` runs as before.
-- Data notes explain where to get the exports to rerun step 1.
+**Commit #32: CalFresh, food bank and integration notebooks rerun with the full LIHEAP data** (`bd71f7a`)
+- Reran `Calfresh Data Cleaning.ipynb` and `Food Banks Data Cleaning.ipynb`; their outputs (`CalFresh_cleaned.csv`, `FoodBank_cleaned.csv`) are unchanged.
+- Reran `Coverage Matrix + Standardization of Data Sets.ipynb` with the January 2023 to December 2025 LIHEAP data:
+  - The three-way overlap window is now January 2023 to August 2025 (32 months, up from 7). `TemporalCoverage_Matrix.csv` has 5,280 rows (165 zip codes × 32 months).
+  - `Assistance_Integrated.csv` and `Zip_Month_Coverage_Matrix.csv` have 13,848 zip/month rows from January 2018 to December 2025, with LIHEAP enrollment in 2,644 of them. LIHEAP's September to December 2025 rows sit outside the overlap window because CalFresh and food bank data end in August 2025.
+  - 2,342 of the 5,280 window cells (44.4%) have all three sources; LIHEAP is missing in 54.7% of cells, food bank in 38.2% (the same 63 zip codes every month) and CalFresh in 3.4%.
+- Rewrote the DataIntegration_QualityAssessment report for the new window and updated `reports/DataIntegration_QualityAssessment.pdf`.
+- The dashboard still reads `Spatial/Assistance_Spatial_FUll.csv`, which has LIHEAP for January to July 2023 only; pipeline steps 5 to 14 need rerunning to bring the new months into the dashboard and the models.
 
-**Commit #26: Technical documentation updated for the December 9–10 dashboard changes**
+**Commit #31: September 2024 header fix and updated LIHEAP documentation** (`63218ad`)
+- `Data Cleaning LIHEAP.ipynb`: the local `LIHEAP - SEPT 2024.csv` now has a corrected header (the column labeled Email Address held agency names, and the next four labels were out of order). The notebook relabels those columns only when a freshly downloaded export still has the old header.
+- `LIHEAP - NOV 2023.csv` contained client email addresses; the column was deleted from the local file. The notebook never read it, so no output contains emails.
+- Regenerated `LIHEAP_standardized_enrollment_counts.csv`.
+- Updated `reports/LIHEAP_DataQualityReport.pdf` (new rows for the September 2024 header and the November 2023 emails) and `reports/LIHEAP_DataDictionary.pdf` (a note on the raw exports).
+- Updated `documentation/LIHEAP_Dashboard_TechnicalDocumentation.docx` and `documentation/LIHEAP_Dashboard_UserGuide.docx` for the December 9–10 dashboard changes and the new LIHEAP pipeline.
+
+**Commit #29: LIHEAP Data Dictionary and Data Quality Report rewritten** (`9f47ccc`)
+- Rewrote both reports for the 2023–2025 data and updated `reports/LIHEAP_DataDictionary.pdf` and `reports/LIHEAP_DataQualityReport.pdf`.
+- Data Quality Report: 11 issues with their fixes (renamed export columns, recovered zip codes, September 2024 headers, 295 exact duplicates, "$1,500.00"-style amounts, ZIP+4 codes, missing cities), plus updated missingness (97 of 125 zip codes miss at least one of 36 months) and outlier checks (bounds −7.5 and 20.5; 170 rows from 22 zip codes, all above the upper bound).
+- Data Dictionary: Month Year now runs from 2023-01 to 2025-12, `Enrollment_Count` from 1 to 91, the outlier cutoff is 20.5, and the limitations explain that the earlier 73.7% unmappable figure was a pipeline error (now 1.6% excluded).
+
+**Commit #28: LIHEAP cleaning finishing touches** (`ef68624`)
+- `Data Cleaning LIHEAP.ipynb` also saves the zip × month counts as `data/LIHEAP/LIHEAP_standardized_enrollment_counts.csv`.
+
+**Commit #27: LIHEAP data cleaning rebuilt from 36 monthly exports** (`b60ef56`)
+- `Data Cleaning LIHEAP.ipynb` now combines the 36 monthly Power BI exports (`data/LIHEAP/LIHEAP - <MONTH> <YEAR>.csv`, January 2023 to December 2025) instead of reading `LIHEAP_2023_2025.csv`:
+  - Maps each column's changing export names to one name. The zip code was renamed to "Post Code (Service Address)" in August 2023, which the old combined file never picked up, so every later record had lost its zip code.
+  - Relabels the mislabeled September 2024 headers, drops 295 exact duplicate rows, strips "$" and commas from amounts, keeps the first five digits of ZIP+4 codes, and fills missing cities from each zip code's most common city (then the `zipcodes` package).
+- Result: 21,522 of 21,877 records (98.4%) map to a San Diego County zip code, up from 26%; 355 are excluded (349 outside the county, 6 with no zip code).
+- `LIHEAP_validated.csv` and `LIHEAP_enrollment_counts.csv` now cover all 36 months (2,644 zip × month rows); regenerated `choropleth_zip_values.csv` and `figures/liheap_choropleth.png`.
+- The raw monthly exports are record-level data and stay out of the repository: `.gitignore` excludes `data/LIHEAP/LIHEAP - *.csv`, and the Data notes say where to get them.
+
+**Commit #26: Technical documentation updated for the December 9–10 dashboard changes** (`7d5b460`)
 - Updated `documentation/LIHEAP_Dashboard_TechnicalDocumentation.docx` from Commit #12 to Commit #25 (now 9 pages):
   - **Repository layout:** added `app/assets/`, `.streamlit/config.toml`, `.devcontainer/devcontainer.json` and `documentation/`; the `utils.py` row lists the DSA palette, `show_logo()`, `add_policy_lines()` and `actual_impact()` and no longer mentions the CSV download helper; lists the two optional notebooks, the findings deck and 41 test checks.
   - **Architecture:** new notes on the theme and logo, and on the written findings (Home, Demographics, Forecast) being fixed text that must be updated by hand.
