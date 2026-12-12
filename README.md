@@ -1,19 +1,19 @@
 # LIHEAP_Project
 
-Statistical analysis of how LIHEAP energy-assistance enrollment correlates with CalFresh and food bank distribution across San Diego County zip codes (2023): lag effects, policy-period shifts, demographic segments and sensitivity testing.
+Statistical analysis of how LIHEAP energy-assistance enrollment relates to CalFresh and food bank distribution across San Diego County zip codes (January 2023 – August 2025): lag effects, policy-period shifts, demographic segments, sensitivity testing and one-month-ahead forecasting.
 
-A San Diego Data Science Alliance project. The final write-up is in [`reports/Correlation_StatisticalReport.pdf`](reports/Correlation_StatisticalReport.pdf).
+A San Diego Data Science Alliance project. The final write-ups are [`reports/Correlation_StatisticalReport.pdf`](reports/Correlation_StatisticalReport.pdf) (correlations) and [`reports/PredictiveModel_EvaluationReport.pdf`](reports/PredictiveModel_EvaluationReport.pdf) (forecasting models).
 
 **Live dashboard:** [https://liheapproject-vpwsxmw8wlptpcquxcczh9.streamlit.app/](https://liheapproject-vpwsxmw8wlptpcquxcczh9.streamlit.app/)
 
 ## Key findings
 
-- LIHEAP enrollment tracks CalFresh dollars closely (Spearman ρ up to 0.70) and food bank pounds moderately (ρ ≈ 0.46).
-- No time lag (0–3 months) is clearly best: LIHEAP marks *where* food assistance is needed more than *when*.
-- Correlations held through every 2023 policy change and when any single month was dropped.
-- Per household, correlations fall by 0.10–0.20 but stay moderate (ρ ≈ 0.5 for CalFresh, ≈ 0.35 for food bank).
-- The food bank link is absent in the lowest-poverty zip codes and appears in middle- and high-poverty ones; the CalFresh link appears in every poverty group and is strongest in the highest-poverty zip codes.
-- For month-ahead forecasts, last month's value is the strongest predictor and adding LIHEAP does not improve accuracy.
+- LIHEAP enrollment tracks CalFresh dollars closely (Spearman ρ 0.66–0.69 across lags 0–3) and food bank pounds moderately (ρ 0.42–0.43), over February 2023 – August 2025.
+- No time lag (0–3 months) is clearly best, and within zip codes the month-to-month link is near zero: LIHEAP marks *where* food assistance is needed more than *when*.
+- Correlations held through every policy change from 2023 to 2025 and when any single month was dropped.
+- Per household, correlations fall by 0.14–0.17 for CalFresh and 0.08–0.10 for food bank but stay moderate (ρ ≈ 0.51 and ≈ 0.34).
+- The food bank link holds in high-poverty zip codes (ρ = 0.56) and disappears in low-poverty ones (ρ = −0.06); CalFresh correlations are similar in every demographic tier (ρ 0.50–0.68).
+- For one-month-ahead forecasts (trained on 2023–2024, tested on January–August 2025), repeating last month's value beats every model: 1.4% error for CalFresh vs 1.7% for the best model, and 10.4% for food bank vs 11.4%. Policy indicators do not reliably improve accuracy, and LIHEAP adds little beyond last month's value.
 
 ## Pipeline
 
@@ -34,14 +34,12 @@ Run the notebooks in `notebooks/` in this order, with `notebooks/` as the workin
 | 11 | `Spatial_Analysis.ipynb` | `Spatial/Zip_Segments.csv`, spatial clusters, maps |
 | 12 | `Segment Analysis by Demographics.ipynb` | segment correlations |
 | 13 | `Correlation_Analysis.ipynb` | final correlations, `Modeling/Zip_Correlation_Ranking.csv`, report figures |
-| 14 | `Predictive_Modeling.ipynb` | `Modeling/Predictive_Features.csv`, `Modeling/Feature_Dictionary.csv` |
+| 14 | `Predictive_Modeling_Revised.ipynb` | `Modeling/Predictive_Features.csv`, `Modeling/Feature_Dictionary.csv`, model comparison |
+| 15 | `Model_Validation.ipynb` | cross-validation, held-out test and policy sensitivity results (writes no files) |
 
 Output paths are relative to `data/`.
 
-Two supplementary notebooks sit alongside the pipeline:
-
-- `Predictive_Modeling_Revised.ipynb`: a revised feature-engineering version of step 14. It reads the same inputs and writes the same `Modeling/Predictive_Features.csv` and `Modeling/Feature_Dictionary.csv`, so running it replaces step 14's outputs.
-- `Model_Validation.ipynb`: time-aware cross-validation, a held-out test and policy sensitivity checks for the forecasting models. It reads `Modeling/Predictive_Features.csv` and writes no files.
+Steps 14 and 15 use the same split: train on February 2023 – December 2024, with 12 expanding-window cross-validation folds over 2024, and test on January – August 2025, the last months with CalFresh and food bank data. Step 15 reads `Modeling/Predictive_Features.csv` from step 14.
 
 After step 14, the dashboard in `app/` can be started (see below). It trains its forecasting models from `data/Modeling/Predictive_Features.csv` the first time it runs.
 
@@ -78,7 +76,7 @@ While the app is running, saved code changes appear after clicking **Rerun** in 
 
 ## Repository layout
 
-- `notebooks/`: the 14 pipeline notebooks plus `Predictive_Modeling_Revised.ipynb` and `Model_Validation.ipynb` (run with `notebooks/` as the working directory)
+- `notebooks/`: the 15 pipeline notebooks (run with `notebooks/` as the working directory)
 - `app/`: the Streamlit dashboard
   - `Home.py`: entry page (`streamlit run app/Home.py`)
   - `pages/`: one file per dashboard component: `1_Map.py`, `2_Time_Series.py`, `3_Policy_Timeline.py`, `4_Correlation_Explorer.py`, `5_Forecast.py`, `6_Scenario_Analysis.py`, `7_Demographics.py`, `8_Policy_Impact.py`
@@ -91,6 +89,7 @@ While the app is running, saved code changes appear after clicking **Rerun** in 
 - `.streamlit/config.toml`: dashboard theme (Data Science Alliance colors and font); a copy in `app/.streamlit/` applies when running from `app/`
 - `.devcontainer/devcontainer.json`: GitHub Codespaces / VS Code dev container that opens `README.md` and `app/Home.py` and starts the dashboard on port 8501
 - `documentation/`: `LIHEAP_Dashboard_TechnicalDocumentation.docx` (code location, architecture, data pipeline, dependencies, deployment, testing, known issues) and `LIHEAP_Dashboard_UserGuide.docx`
+- `docs/images/`: dashboard screenshots used in the user guide
 - `test_dashboard.py`: automated check that every dashboard page loads and responds to its filters (`python test_dashboard.py`)
 - `data/`: the CSV, Excel and GeoJSON datasets the notebooks read and write, grouped by source and stage:
   - `LIHEAP/`, `CalFresh/`, `Food Bank/`: raw and cleaned program data
@@ -108,6 +107,7 @@ While the app is running, saved code changes appear after clicking **Rerun** in 
   - `Policy_Changes_Inventory.pdf`, `Policy_Impact_Assessment.pdf`, `Policy_Timeline_Visualization.pdf`, `External_Factors_Log.pdf`: policy context
   - `TimeLag_Methodology.pdf`: time-lag approach
   - `Geographic_Disparity_Report.pdf`, `Spatial_Maps_Export.pdf`: spatial analysis and maps
+  - `PredictiveModel_EvaluationReport.pdf`: forecasting models (features, model comparison, cross-validation, held-out test, policy and geographic validation)
   - `LIHEAP_Food_Assistance_Findings.pdf`: findings presentation (14 slides: method, findings, conclusions, next steps and a two-slide appendix of detailed test results)
 
 ## Setup
@@ -126,11 +126,49 @@ CENSUS_API_KEY=your_key_here
 - `data/Spatial/Assistance_Spatial.geojson` (about 550 MB) exceeds GitHub's file-size limit and is regenerated by `Spatial_Analysis.ipynb`.
 - Zip-level LIHEAP data covers January 2023 to December 2025 (98.4% of records map to a San Diego County zip code since Commit #27). CalFresh and food bank data end in August 2025, so analyses that need all three programs use January 2023 to August 2025.
 
+## Known issues
+
+- **Dashboard still shows the 2023 analysis.** `app/utils.py` keeps LIHEAP only for January to July 2023, and the Home and Forecast pages describe the February–August 2023 models and their July–August 2023 test results. `app/train_models.py` now trains on the full February 2023 – December 2025 `Predictive_Features.csv`, so the Forecast and Scenario Analysis numbers no longer match that text. The dashboard text and LIHEAP window need updating to the 2023–2025 results.
+- `Merge LIHEAP and Policy Annotation.ipynb` sorts the policy table without saving the result (`policy_annotation.sort_values(...)` needs `policy_annotation = `). The file is already in date order, so the change flags are correct.
+- The LIHEAP panel title in `figures/fig4_demographics_vs_assistance.png` still says "Jan-Jul 2023 only"; the title is hard-coded in `Merge of Census and Integrated Datasets.ipynb`.
+- `.devcontainer/devcontainer.json` installs from `requirements.txt` at the repository root, but the file is in `app/`, so a Codespace gets only Streamlit. Workaround: run `pip install -r app/requirements.txt` in the container.
+
 ## Changelog
+
+**Report update: Predictive Model Evaluation Report for 2023–2025** (`3fb5254`)
+- Rewrote the evaluation report for Commit #41's models and added `reports/PredictiveModel_EvaluationReport.pdf`: model comparison, selection, feature importance, monthly bias, test error by zip group, policy-regime results, robustness checks, limitations and recommendations.
+- New finding: one small zip code (92059, Pala) drives most of the food bank Random Forest's test error. Without it, error falls from 18.4% to 11.4%, close to the naive forecast (10.4%).
+
+**Commit #41: Predictive modeling and validation rerun for 2023–2025** (`ae57d0a`)
+- Removed `Predictive_Modeling.ipynb`; `Predictive_Modeling_Revised.ipynb` is now pipeline step 14 and `Model_Validation.ipynb` step 15.
+- `Predictive_Modeling_Revised.ipynb`:
+  - Uses LIHEAP for January 2023 to December 2025. `Predictive_Features.csv` has 2,968 zip-months (February 2023 to December 2025, 125 zip codes) and 60 columns; `Feature_Dictionary.csv` lists 56 features.
+  - Seven policy indicators: Emergency Allotment and ABAWD periods, EA × LIHEAP, CalFresh and LIHEAP policy active, expected LIHEAP decrease, and any policy change that month.
+  - New split: train February 2023 – December 2024 (23 months, 76% of rows), 12 expanding-window CV folds validating each month of 2024, test January – August 2025.
+  - Charts: policy events are numbered markers with a key under the figure, and county totals are shown in millions.
+  - Markdown and conclusions rewritten for the new results.
+- `Model_Validation.ipynb` uses the same split, with the same chart changes, updated markdown and a summary section.
+- Results (test MAPE):
+  - CalFresh: naive 1.4%, best model Linear Regression without policy 1.7%.
+  - Food bank: naive 10.4%; the CV pick (Random Forest with policy) 18.4%; Linear Regression without policy 11.4%.
+  - Policy indicators changed test MAPE by −0.5 to +1.6 points. Error in the 2025 policy-change months (April, June, July) was within about 1 point of each model's overall error.
+- `Segment Analysis by Demographics.ipynb`: markdown conclusions rewritten for 2023–2025, "Sururban" corrected to "Suburban", and `figures/Segment_Correlations.png` regenerated.
+
+**Commit #40: Spatial map period label and report copy** (`f82e1ff`)
+- `Spatial_Analysis.ipynb`: the map notes now read "January 2023–August 2025 monthly average" (fixes the known issue from Commit #38).
+- The notebook now also copies `figures/maps/Spatial_Maps_All.pdf` to `reports/Spatial_Maps_Export.pdf`. Regenerated all maps.
+
+**Commit #39: Correlation analysis rerun for February 2023 – August 2025** (`7653639`)
+- Reran `Correlation_Analysis.ipynb` on 31 months with outcome data. Rewrote its markdown cells, made the time-series chart readable, and fixed a variable-name bug in the segment cell.
+- Regenerated `Modeling/Zip_Correlation_Ranking.csv` (70 zip codes with at least 12 months for both programs), `Correlation_Heatmap.png`, `Scatter_LIHEAP_vs_Food_Assistance.png` and `TimeSeries_Policy_Annotations.png`.
+- Results: CalFresh ρ 0.66–0.69 and food bank ρ 0.42–0.43 across lags; within-zip correlations −0.17 to −0.13 (CalFresh) and near zero (food bank); no zip code's correlation is significant after false-discovery adjustment.
+
+**Report update: Correlation Statistical Report for February 2023 – August 2025** (`1f31c8e`, `3990657`)
+- Updated `Correlation_by_Lag.png`, `Demographic_Tier_Correlations.png` and `Policy_Period_correlations.png`, rewrote the report for Commit #39's results, and updated `reports/Correlation_StatisticalReport.pdf`.
 
 **Commit #38: Spatial analysis extended to January 2023 – August 2025** (`a6c0ae4`)
 - `Spatial_Analysis.ipynb` now averages each zip code over January 2023 to August 2025 (32 months, when all three programs report) instead of January to July 2023.
-- Known issue: `PERIOD` in the map function still reads "January–July 2023 monthly average", so the notes on Maps 1–4 show the old period.
+- Known issue (fixed in Commit #40): `PERIOD` in the map function still read "January–July 2023 monthly average", so the notes on Maps 1–4 showed the old period.
 - Regenerated `Spatial_Clusters.csv`, `Zip_Segments.csv` and all ten maps (PNG and PDF, plus `Spatial_Maps_All.pdf`).
 - Results:
   - **Hot spots:** 7 combined hot spots: Boulevard (91905), Jacumba (91934), Warner Springs (92086), Borrego Springs (92004), Julian (92036) and San Diego 92102 and 92114. La Mesa (91941) and San Diego 92115 are no longer hot spots, and La Mesa is now a low outlier.
