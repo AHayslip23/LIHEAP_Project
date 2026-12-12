@@ -19,8 +19,9 @@ c1.metric("Zip codes", f"{panel['Zip'].nunique()}")
 c1.caption("Across San Diego County")
 c2.metric("Months of data", f"{panel['Month'].nunique()}")
 c2.caption(f"{first} – {last}")
-c3.metric("Months of LIHEAP data", "7")
-c3.caption("Jan 2023 – Jul 2023 (zip-level)")
+lih = panel.dropna(subset=["LIHEAP"])["Month"]
+c3.metric("Months of LIHEAP data", f"{lih.nunique()}")
+c3.caption(f"{u.month_label(lih.min())} – {u.month_label(lih.max())} (zip-level)")
 c4.metric("Policy changes tracked", f"{len(u.load_events())}")
 c4.caption("LIHEAP, CalFresh and food banks")
 
@@ -42,36 +43,40 @@ st.markdown(
 
 st.subheader("Filters")
 st.write("Each page's sidebar has filters for **program type**, **time period**, **policy regime**, **city** and "
-         "**zip code**. Your choices carry over when you switch pages, and every page has a **Download** button for "
-         "the data behind its charts.")
+         "**zip code**. Your choices carry over when you switch pages. The **2023–25** button sets the period to "
+         "January 2023 – August 2025, the months with data for all three programs.")
 
 st.subheader("About the forecast models")
 st.info(
     "**Disclaimer:** The Forecast models were built with the following strategies:\n\n"
-    "1. A **random forest regression** model with **CalFresh dollars** as the target variable. Inputs: LIHEAP "
-    "enrollment over the previous three months, last month's CalFresh dollars, and zip-code demographics.\n"
-    "2. A **linear regression** model with **food bank pounds** as the target variable. Inputs: LIHEAP enrollment "
-    "over the previous three months, last month's food bank pounds, and zip-code demographics.\n"
-    "3. The data captured in each model runs from **February 2023 – August 2023** to account for the limitations "
-    "associated with the LIHEAP data capture."
+    "1. A **linear regression** model (robust Huber fit) with **CalFresh dollars** as the target variable. Inputs: "
+    "LIHEAP enrollment over the previous three months, last month's CalFresh dollars, and zip-code demographics.\n"
+    "2. A **linear regression** model (robust Huber fit) with **food bank pounds** as the target variable. Inputs: "
+    "LIHEAP enrollment over the previous three months, last month's food bank pounds, and zip-code demographics.\n"
+    "3. The models were evaluated by training on **February 2023 – December 2024** and testing on **January – "
+    "August 2025**. The deployed models are refit on every month with data (**February 2023 – August 2025**); "
+    "CalFresh and food bank data end in August 2025."
 )
 
 st.subheader("Key findings")
 st.markdown(
-    "- LIHEAP enrollment tracks CalFresh dollars closely (Spearman ρ ≈ 0.64–0.70) and food bank pounds moderately "
-    "(ρ ≈ 0.46). Part of this reflects zip code size: per household, the links are weaker (ρ ≈ 0.5 for CalFresh, "
-    "≈ 0.35 for food bank). LIHEAP shows **where** food assistance is needed more than **when** it will rise.\n"
-    "- The food bank link is absent in the lowest-poverty zip codes and appears in middle- and high-poverty ones. "
-    "The CalFresh link appears in every poverty group and is strongest in the highest-poverty zip codes.\n"
+    "- From February 2023 to August 2025, LIHEAP enrollment tracks CalFresh dollars closely (Spearman ρ 0.66–0.69) "
+    "and food bank pounds moderately (ρ 0.42–0.43). Part of this reflects zip code size: per household, the links are "
+    "weaker (ρ ≈ 0.51 for CalFresh, ≈ 0.34 for food bank). LIHEAP shows **where** food assistance is needed more "
+    "than **when** it will rise.\n"
+    "- The food bank link holds in high-poverty zip codes (ρ = 0.56) and disappears in low-poverty ones "
+    "(ρ = −0.06). CalFresh correlations are similar in every demographic group (ρ 0.50–0.68).\n"
     "- CalFresh benefits fell about 39% county-wide when Emergency Allotments ended in April 2023.\n"
-    "- For month-ahead forecasts, last month's value is the strongest predictor; adding LIHEAP does not improve "
-    "accuracy. For CalFresh, simply repeating last month's value was more accurate than the model on held-out months.")
+    "- For month-ahead forecasts, last month's value is the strongest predictor and policy indicators do not reliably "
+    "help. On the held-out January–August 2025 months, simply repeating last month's value (1.4% error for CalFresh, "
+    "10.4% for food bank) was slightly more accurate than the models (1.7% and 11.4%).")
 
 st.subheader("Data sources")
 st.markdown(
-    "- **LIHEAP:** validated zip-level enrollment counts, San Diego County, January–July 2023.\n"
-    "- **CalFresh:** monthly benefit dollars by zip code, 2020–2025.\n"
-    "- **Food banks:** monthly pounds distributed by Feeding San Diego and the San Diego Food Bank, 2018–2025.\n"
+    "- **LIHEAP:** validated zip-level enrollment counts, San Diego County, January 2023 – December 2025.\n"
+    "- **CalFresh:** monthly benefit dollars by zip code, January 2020 – August 2025.\n"
+    "- **Food banks:** monthly pounds distributed by Feeding San Diego and the San Diego Food Bank, January 2018 – "
+    "August 2025.\n"
     "- **Demographics:** U.S. Census American Community Survey 5-year estimates by zip code.\n"
     "- **Policy changes:** federal and state LIHEAP, CalFresh and food bank policy events compiled for this project.")
 st.caption("A San Diego Data Science Alliance project.")

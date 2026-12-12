@@ -190,7 +190,7 @@ with st.expander("About this view"):
     st.markdown(
         "- Demographics come from the American Community Survey 5-year estimates for each zip code.\n"
         "- Program values are monthly averages over the selected time period, divided by households.\n"
-        "- 32 PO-box zip codes have no census data and are left out of this view.\n"
-        "- Earlier analysis found the food bank link to LIHEAP is absent in the lowest-poverty zip codes and appears in "
-        "middle- and high-poverty ones, while the CalFresh link appears in every group and is strongest in the "
-        "highest-poverty zip codes.")
+        "- Zip codes without census data (mostly PO boxes) are left out of this view.\n"
+        "- The correlation analysis (February 2023 – August 2025) found the food bank link to LIHEAP holds in "
+        "high-poverty zip codes (ρ = 0.56) and disappears in low-poverty ones (ρ = −0.06), while CalFresh "
+        "correlations are similar in every demographic group (ρ 0.50–0.68).")

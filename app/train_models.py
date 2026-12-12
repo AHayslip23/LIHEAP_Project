@@ -6,7 +6,13 @@ Run once from the app folder (and again whenever Predictive_Features.csv changes
  
 Saves models/scenario_models.joblib with both fitted models plus the metadata
 the app needs (feature lists, interval widths, the months the models cover).
-Settings are the ones chosen by time-aware CV in Predictive_Modeling.ipynb.
+
+Model choice (Predictive_Modeling_Revised.ipynb / Model_Validation.ipynb, no policy indicators,
+train Feb 2023 - Dec 2024, test Jan - Aug 2025):
+  CalFresh: Huber linear regression (alpha 1.0, epsilon 1.1) - best by CV RMSE (0.034) and on test (1.7% MAPE).
+  Food bank: Huber linear regression (alpha 0.01, epsilon 1.1) - CV RMSE 0.248, essentially tied with the
+             random forest (0.245), but 11.4% test MAPE vs 18.9%, so the linear model is deployed.
+The deployed models are refit on every month with outcome data (Feb 2023 - Aug 2025).
 """
 
 #load in the libaries 
@@ -16,8 +22,7 @@ import joblib
 import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
-from sklearn.ensemble import RandomForestRegressor
-from sklearn.linear_model import LinearRegression
+from sklearn.linear_model import HuberRegressor
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import FunctionTransformer, StandardScaler
 
@@ -38,8 +43,10 @@ HISTORY = {
 BOOLEAN = ["Demo_Imputed", "FoodBank_lag1_missing"]
 LOG_DOLLARS = ["CalFresh_lag1", "FoodBank_lag1"]
 
+MIN_TRAIN_MONTHS = 11   # first interval fold trains on Feb-Dec 2023, as in the notebooks
+
 #build linear regression pipeline
-def linear_pipeline(features):
+def linear_pipeline(features, alpha):
     log_cols = [c for c in features if c in LOG_DOLLARS]
     bool_cols = [c for c in features if c in BOOLEAN]
     num_cols = [c for c in features if c not in log_cols + bool_cols]
@@ -50,15 +57,12 @@ def linear_pipeline(features):
                           ("num", StandardScaler(), num_cols),
                           ("bool", "passthrough", bool_cols),
     ])
-    return Pipeline([("preprocessor", pre), ("model", LinearRegression(fit_intercept=True, positive=True))])
+    return Pipeline([("preprocessor", pre), ("model", HuberRegressor(alpha=alpha, epsilon=1.1, max_iter=2000))])
 
 #return the best model per target by CV RMSE (log), without policy indicators being included 
 MODELS = {
-    "CalFresh_Dollars": dict(
-        name="Random Forest",
-        make=lambda f: RandomForestRegressor(n_estimators=600, min_samples_leaf=1,
-                                             max_samples=0.7, max_features=0.7, max_depth=None, random_state=42, n_jobs=-1)),
-    "FoodBank_Pounds": dict(name="Linear Regression", make=linear_pipeline),
+    "CalFresh_Dollars": dict(name="Linear Regression", make=lambda f: linear_pipeline(f, alpha=1.0)),
+    "FoodBank_Pounds": dict(name="Linear Regression", make=lambda f: linear_pipeline(f, alpha=0.01)),
 }
 
 def model_rows(feats, targets):
@@ -70,7 +74,7 @@ def interval_half_width(rows, features, make, target, level=0.90):
     """Split-conformal width: 90th percentile of [log residual] from expanding-window folds."""
     months = sorted(rows["Month_Year"].unique())
     resid= []
-    for i in range(2, len(months)):
+    for i in range(MIN_TRAIN_MONTHS, len(months)):
         tr, va = rows[rows["Month_Year"].isin(months[:i])], rows[rows["Month_Year"] == months[i]]
         m = make(features).fit(tr[features].astype(float), np.log1p(tr[target]))
         resid.append(np.log1p(va[target]) - m.predict(va[features].astype(float)))

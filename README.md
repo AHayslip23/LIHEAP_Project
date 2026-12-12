@@ -128,12 +128,20 @@ CENSUS_API_KEY=your_key_here
 
 ## Known issues
 
-- **Dashboard still shows the 2023 analysis.** `app/utils.py` keeps LIHEAP only for January to July 2023, and the Home and Forecast pages describe the February–August 2023 models and their July–August 2023 test results. `app/train_models.py` now trains on the full February 2023 – December 2025 `Predictive_Features.csv`, so the Forecast and Scenario Analysis numbers no longer match that text. The dashboard text and LIHEAP window need updating to the 2023–2025 results.
 - `Merge LIHEAP and Policy Annotation.ipynb` sorts the policy table without saving the result (`policy_annotation.sort_values(...)` needs `policy_annotation = `). The file is already in date order, so the change flags are correct.
 - The LIHEAP panel title in `figures/fig4_demographics_vs_assistance.png` still says "Jan-Jul 2023 only"; the title is hard-coded in `Merge of Census and Integrated Datasets.ipynb`.
 - `.devcontainer/devcontainer.json` installs from `requirements.txt` at the repository root, but the file is in `app/`, so a Codespace gets only Streamlit. Workaround: run `pip install -r app/requirements.txt` in the container.
 
 ## Changelog
+
+**Dashboard updated for the 2023–2025 data** (uncommitted draft)
+- `app/utils.py`: LIHEAP is no longer limited to January–July 2023; the panel uses zip-level LIHEAP for January 2023 – December 2025. The time period slider now runs to December 2025, and the **2023** quick-pick is replaced by **2023–25** (January 2023 – August 2025, the months with data for all three programs). Coverage captions on Map, Time Series, Policy Timeline and Policy Impact use one shared note.
+- `app/train_models.py`: both deployed models are now Huber linear regressions without policy indicators (CalFresh alpha 1.0, food bank alpha 0.01), the best models on the held-out January–August 2025 months in `Model_Validation.ipynb`. They are refit on February 2023 – August 2025, and the 90% intervals use expanding-window folds starting from 11 training months (CalFresh ×0.96–×1.05, food bank ×0.73–×1.37).
+- Home: LIHEAP month count and range computed from the data (36 months), model disclaimer, key findings and data sources rewritten for the 2023–2025 results; removed the outdated mention of Download buttons.
+- Forecast: held-out accuracy now January–August 2025 (CalFresh 1.7% vs 1.4% naive, food bank 11.4% vs 10.4%); the county chart spans February 2023 – August 2025 with the test months shaded.
+- Correlation Explorer: captions describe the February 2023 – August 2025 window, its four policy regimes and the 70-zip ranking.
+- Scenario Analysis and Demographics: model description, limits and the poverty finding updated; removed the random-forest note.
+- `test_dashboard.py`: checks the **2023–25** button. All 41 checks pass.
 
 **Report update: Predictive Model Evaluation Report for 2023–2025** (`3fb5254`)
 - Rewrote the evaluation report for Commit #41's models and added `reports/PredictiveModel_EvaluationReport.pdf`: model comparison, selection, feature importance, monthly bias, test error by zip group, policy-regime results, robustness checks, limitations and recommendations.

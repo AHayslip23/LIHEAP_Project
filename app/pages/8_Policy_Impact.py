@@ -70,7 +70,8 @@ if len(ok):
           "This is a before/after comparison, so seasonal patterns and other changes in the same months can also "
           "contribute.")
 if "LIHEAP" in f["programs"]:
-    st.caption("LIHEAP zip-level data covers January–July 2023 only, so it appears only for changes in that window.")
+    st.caption("LIHEAP zip-level data covers January 2023 – December 2025, so it appears only for changes in that "
+               "window.")
 
 # ---------------------------------------------------------------- monthly charts around the event
 st.subheader("Month by month around the change")

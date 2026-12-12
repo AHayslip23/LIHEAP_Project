@@ -50,8 +50,8 @@ geo_zips = {feat["properties"]["zip"] for feat in geo["features"]}
 mapped = by_zip[by_zip["Zip"].isin(geo_zips)]
 
 if mapped.empty:
-    st.warning("No data for this metric with the current filters. LIHEAP zip-level data covers only "
-               "January–July 2023, so widen the time period to include those months.")
+    st.warning("No data for this metric with the current filters. " + u.COVERAGE_NOTE +
+               " Widen the time period to include those months.")
 else:
     fig = px.choropleth(mapped, geojson=geo, locations="Zip", featureidkey="properties.zip", color="value",
                         color_continuous_scale=["#ECEEF6", u.DSA["periwinkle"], u.DSA["blue"], u.DSA["navy"]], hover_name="Zip",
@@ -86,5 +86,5 @@ with st.expander("About this map"):
     st.markdown(
         "- **Monthly average** = the average of the months in your time period that have data for that zip code.\n"
         "- **Per household** values divide by the zip's household count (2019–2023 American Community Survey).\n"
-        "- LIHEAP zip-level data covers January–July 2023 only. CalFresh covers 2020–2025 and food bank 2018–2025.\n"
+        f"- {u.COVERAGE_NOTE}\n"
         "- Food bank months reported as zero pounds are treated as missing.")

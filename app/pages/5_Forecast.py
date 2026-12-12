@@ -13,9 +13,9 @@ st.title("Forecast: predicting food assistance from LIHEAP and recent history")
 st.write("The model predicts each zip code's CalFresh benefits or food bank pounds for a month using LIHEAP "
          "enrollment over the previous three months, last month's assistance, and census demographics.")
 
-TEST_RESULTS = {  # held-out July-August 2023, from the Predictive Model Evaluation Report
-    "CalFresh_Dollars": {"model": 7.2, "naive": 3.4},
-    "FoodBank_Pounds": {"model": 20.8, "naive": 20.5},
+TEST_RESULTS = {  # held-out January-August 2025 (trained on Feb 2023 - Dec 2024), Predictive Model Evaluation Report
+    "CalFresh_Dollars": {"model": 1.7, "naive": 1.4},
+    "FoodBank_Pounds": {"model": 11.4, "naive": 10.4},
 }
 TARGETS = {"CalFresh": "CalFresh_Dollars", "Food bank": "FoodBank_Pounds"}
 
@@ -60,11 +60,12 @@ k1.metric(f"Actual total, {u.month_label(month)}", u.fmt_value(this[target].sum(
 k2.metric("Model prediction", u.fmt_value(this["Predicted"].sum(), unit),
           f"{100 * (this['Predicted'].sum() / this[target].sum() - 1):+.1f}% vs actual", delta_color="off")
 k3.metric("Typical zip error (held-out test)", f"{TEST_RESULTS[target]['model']:.1f}%",
-          help="Average % error per zip on July–August 2023, months the model never saw during evaluation.")
+          help="Average % error per zip on January–August 2025, months the model never saw during evaluation "
+               "(it was trained on February 2023 – December 2024).")
 k4.metric("“Same as last month” error", f"{TEST_RESULTS[target]['naive']:.1f}%",
           help="A simple benchmark: predict each zip's value as last month's value.")
 st.info(f"**How good is it?** On months it had not seen, the {entry['model_name']} model was off by about "
-        f"{TEST_RESULTS[target]['model']:.0f}% per zip code, compared with {TEST_RESULTS[target]['naive']:.0f}% for "
+        f"{TEST_RESULTS[target]['model']:.1f}% per zip code, compared with {TEST_RESULTS[target]['naive']:.1f}% for "
         "simply repeating last month's value. Last month's value carries most of the prediction, and adding LIHEAP "
         "enrollment does not improve accuracy for either program. Use these forecasts as a cross-check, not a "
         "replacement for recent actuals.")
@@ -79,14 +80,17 @@ with left:
                              line=dict(color=u.PROGRAMS[prog]["color"], dash="dash")))
     fig.add_vline(x=pd.Timestamp("2023-04-01").timestamp() * 1000, line_dash="dot", line_color=u.DSA["navy"],
                   annotation_text="Emergency Allotments end", annotation_position="bottom right")
+    fig.add_vrect(x0=pd.Timestamp("2024-12-16"), x1=monthly["Date"].max() + pd.Timedelta(days=15),
+                  fillcolor=u.DSA["grid"], opacity=0.6, line_width=0, layer="below",
+                  annotation_text="Test months", annotation_position="top left")
     u.style_fig(fig, height=400)
-    fig.update_xaxes(title="Month (2023)", dtick="M1", tickformat="%b", tickangle=0)
+    fig.update_xaxes(title="Month", dtick="M3", tickformat="%b %Y")
     fig.update_layout(legend=dict(y=1.15))
     fig.update_yaxes(title=u.PROGRAMS[prog]["label"], rangemode="tozero",
                      **({"tickprefix": "$", "tickformat": "~s"} if unit == "$" else {"tickformat": "~s"}))
     st.plotly_chart(fig, width="stretch")
-    st.caption("The deployed model is fit on all of February–August 2023, so this chart shows fit, not a blind test. "
-               "Blind-test accuracy is in the boxes above.")
+    st.caption("The deployed model is refit on all of February 2023 – August 2025, so this chart shows fit, not a "
+               "blind test. Blind-test accuracy (shaded months, from the evaluation run) is in the boxes above.")
 with right:
     st.subheader(f"Each zip code: actual vs predicted, {u.month_label(month)}")
     this["Zip label"] = this["Zip Code"].map(u.zip_label)

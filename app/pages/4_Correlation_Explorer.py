@@ -14,8 +14,10 @@ st.write("Do zip codes with more LIHEAP enrollment also receive more food assist
 
 f = u.sidebar_filters(program=False, period=False)
 lags = u.apply_filters(u.load_lags(), f)
-st.caption("Uses February–October 2023, the months with zip-level LIHEAP data at lags of 0–3 months. "
-           "Policy regimes here: Emergency Allotments active (Feb–Mar), ended (Apr–Jun), work rules resumed (Jul–Oct).")
+st.caption("Uses February 2023 – August 2025, the months with CalFresh and food bank data and zip-level LIHEAP at "
+           "lags of 0–3 months. Policy regimes here: pandemic emergency provisions (Feb–Mar 2023), Emergency "
+           "Allotments ended (Apr–Jun 2023), work rules resumed (Jul 2023 – Jun 2025) and the 2025 work-rule "
+           "expansion (Jul–Aug 2025).")
 
 c1, c2, c3, c4 = st.columns(4)
 outcome = c1.selectbox("Outcome", ["CalFresh", "Food bank"])
@@ -124,5 +126,6 @@ with st.expander("Zip codes where LIHEAP and assistance move together most (from
     if f["zips"]:
         rank = rank[rank["Zip Code"].isin(f["zips"])]
     st.dataframe(rank, hide_index=True, width="stretch")
-    st.caption("Each zip has only 5–6 months, so individual zip correlations are noisy; treat this as a list for "
-               "closer review.")
+    st.caption("Within-zip Spearman correlations (same-month LIHEAP) for the 70 zip codes with at least 12 months of "
+               "both programs. None is significant after adjusting for multiple tests (q columns), so treat this as "
+               "a list for closer review.")

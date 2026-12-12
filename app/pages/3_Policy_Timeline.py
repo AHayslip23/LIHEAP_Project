@@ -113,7 +113,7 @@ fig2.update_yaxes(title=u.PROGRAMS[prog]["label"], rangemode="tozero",
                   **({"tickprefix": "$", "tickformat": "~s"} if unit == "$" else {"tickformat": "~s"}))
 st.plotly_chart(fig2, width="stretch")
 if prog == "LIHEAP":
-    st.caption("LIHEAP zip-level totals exist only for January–July 2023.")
+    st.caption("LIHEAP zip-level totals exist from January 2023 to December 2025.")
 # Actual impact: the program's monthly average in the 3 months before vs the 3 months from the start month,
 # using all months (not just the selected period) and the zip / city filter.
 zip_panel = u.apply_filters(u.load_panel(), {"zips": f.get("zips")})

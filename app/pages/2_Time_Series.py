@@ -69,8 +69,7 @@ for p in programs:
             f"{u.EXPECTED[r['expected_direction']][0].lower()})" for _, r in marked.iterrows()).replace("$", "\\$"))
 
 if "LIHEAP" in programs:
-    st.caption("LIHEAP zip-level data is available for January–July 2023 only, so its panel is blank outside "
-               "those months.")
+    st.caption(u.COVERAGE_NOTE + " LIHEAP's panel is blank before 2023.")
 if show_policy:
     shown = events[events["program"].isin(programs)]
     shown = shown[(shown["start_month"] >= f["period"][0]) & (shown["start_month"] <= f["period"][1])]

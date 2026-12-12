@@ -3,7 +3,7 @@ Shared data loading, filters and helpers for every dashboard page.
 
 Data sources (all under data/):
     Spatial/Assistance_Spatial_FUll.csv   zip-by-month LIHEAP, CalFresh, food bank + census demographics
-    Policy_TimeLag/TimeLag_PolicyAnnotated.csv   LIHEAP enrollment with 1-3 month lags (2023)
+    Policy_TimeLag/TimeLag_PolicyAnnotated.csv   LIHEAP enrollment with 1-3 month lags (Feb 2023 - Dec 2025)
     Policy_TimeLag/Policy_Events.csv      policy changes with effective dates
     Spatial/SD_Zipcodes_simplified.geojson   zip boundaries for the map
 """
@@ -60,6 +60,12 @@ REGIME_NAMES = [r[0] for r in REGIMES]
 
 ASSETS = APP_DIR / "assets"
 
+# Data coverage, used in captions and the default time period
+LIHEAP_START, LIHEAP_END = "2023-01", "2025-12"   # zip-level LIHEAP enrollment
+OUTCOME_END = "2025-08"                           # last month with CalFresh and food bank data
+COVERAGE_NOTE = ("LIHEAP zip-level data covers January 2023 – December 2025. CalFresh (from 2020) and food bank "
+                 "(from 2018) data end in August 2025.")
+
 
 def show_logo():
     """San Diego Data Science Alliance logo at the top of the sidebar, above the page menu.
@@ -110,8 +116,9 @@ def load_panel() -> pd.DataFrame:
     d["Month"] = d["Month"].astype(str)
     # Zero food bank pounds means no reporting that month, not zero distribution
     d.loc[d["FoodBank"] == 0, "FoodBank"] = np.nan
-    # LIHEAP zip-level data is reliable only Jan-Jul 2023 (later records mostly lack a zip)
-    d.loc[(d["Month"] < "2023-01") | (d["Month"] > "2023-07"), "LIHEAP"] = np.nan
+    # Zip-level LIHEAP covers Jan 2023 - Dec 2025 (98.4% of records map to a county zip since the cleaning rebuild);
+    # CalFresh and food bank data end in Aug 2025
+    d.loc[d["Month"] < LIHEAP_START, "LIHEAP"] = np.nan
     hh = d["Total_Households"]
     d["Pct_65_Plus"] = 100 * d["Population_65_Plus"] / d["Total_Population"]
     d["Single_Parent_per_1k_HH"] = 1000 * (d["Single_Mother_Households_With_Own_Children_Under18"]
@@ -142,7 +149,7 @@ def load_events() -> pd.DataFrame:
 
 @st.cache_data
 def load_lags() -> pd.DataFrame:
-    """2023 zip-months with LIHEAP enrollment at lags 0-3 joined to CalFresh and food bank."""
+    """Zip-months (Feb 2023 - Dec 2025) with LIHEAP enrollment at lags 0-3 joined to CalFresh and food bank."""
     t = pd.read_csv(DATA / "Policy_TimeLag" / "TimeLag_PolicyAnnotated.csv")
     t["Zip"] = t["Zip Code"].astype(str).str.split(".").str[0].str.zfill(5)
     t = t.rename(columns={"Month_Year": "Month", "Enrollment_Count": "LIHEAP_lag0"})
@@ -200,7 +207,7 @@ def _set_period(lo, hi):
 
 
 def sidebar_filters(program=True, multi_program=True, period=True, regime=True, zips=True,
-                    month_range=("2018-01", "2025-08"), default_programs=("LIHEAP", "CalFresh", "Food bank")):
+                    month_range=("2018-01", LIHEAP_END), default_programs=("LIHEAP", "CalFresh", "Food bank")):
     """Render the shared filters. Returns a dict with only the filters this page uses."""
     out = {}
     p = load_panel()
@@ -234,12 +241,13 @@ def sidebar_filters(program=True, multi_program=True, period=True, regime=True, 
             b1, b2, b3 = st.columns(3)
             b1.button("All", on_click=_set_period, args=(months[0], months[-1]), width="stretch",
                       help=f"{month_label(months[0])} – {month_label(months[-1])}")
-            b2.button("2023", on_click=_set_period, args=("2023-01", "2023-12"), width="stretch",
-                      help="Jan – Dec 2023, the year with zip-level LIHEAP data (Jan – Jul)")
+            b2.button("2023–25", on_click=_set_period, args=(LIHEAP_START, OUTCOME_END), width="stretch",
+                      help="Jan 2023 – Aug 2025, the months with data for all three programs")
             last12 = months[-12] if len(months) >= 12 else months[0]
             b3.button("1 year", on_click=_set_period, args=(last12, months[-1]), width="stretch",
                       help=f"{month_label(last12)} – {month_label(months[-1])}")
-            st.caption("The same time period applies on every page.")
+            st.caption("The same time period applies on every page. CalFresh and food bank data end in "
+                       "Aug 2025; LIHEAP runs to Dec 2025.")
         if regime:
             k = _persist("regimes", [])
             out["regimes"] = st.multiselect("Policy regime (select one or more; blank = all)", REGIME_NAMES, key=k,

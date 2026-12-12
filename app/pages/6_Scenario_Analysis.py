@@ -134,10 +134,7 @@ with left:
                   annotation_text="Your scenario", annotation_position="top")
     st.plotly_chart(fig, width="stretch")
     note = ("The line stays close to zero across the whole range: even doubling or halving enrollment moves the "
-            "county total by only a few percent.")
-    if is_dollars:
-        note += (" Its small bends come from how the Random Forest model splits the data into steps, "
-                 "not from a real effect of LIHEAP.")
+            "county total by less than 1%.")
     st.caption(note)
 
 with right:
@@ -171,13 +168,13 @@ st.dataframe(show.style.format({c: money for c in show.columns[2:5]} | {"Differe
 
 with st.expander("How this works"):
     st.markdown(
-        f"- **Model:** {bundle[target]['model_name']}, chosen as the most accurate of three model types in "
-        "time-ordered cross-validation (see the Predictive Model Evaluation Report).\n"
+        f"- **Model:** {bundle[target]['model_name']} (robust Huber fit), the most accurate of three model types on "
+        "the held-out January–August 2025 months (see the Predictive Model Evaluation Report).\n"
         "- **Inputs:** each zip code's LIHEAP enrollment over the previous three months, last month's "
         f"{program}, and census demographics (poverty, unemployment, rent, household count).\n"
         "- **Scenario:** every LIHEAP input is multiplied by (1 + your % / 100); all other inputs keep their real values.\n"
         "- **Uncertainty:** the model's 90% ranges (shown on the Forecast page) come from the model's errors on months it had "
         "not seen (split-conformal intervals).\n"
-        "- **Limits:** the model was trained on February–August 2023 only. It shows how sensitive the model is "
-        "to LIHEAP, not a measured causal effect of enrolling more households."
+        "- **Limits:** the model is fit on February 2023 – August 2025, the months with CalFresh and food bank data. "
+        "It shows how sensitive the model is to LIHEAP, not a measured causal effect of enrolling more households."
     )

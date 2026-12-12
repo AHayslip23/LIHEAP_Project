@@ -67,7 +67,7 @@ def predict(bundle_entry, rows):
 def run_scenario(bundle, feats, target, month, pct_change, zips=None, changed_zips=None):
     """Baseline vs scenario predictions for one target and month.
     target       : "CalFresh_Dollars" or "FoodBank_Pounds"
-    month        : "YYYY-MM" (must be a month the model covers, e.g. "2023-08")
+    month        : "YYYY-MM" (must be a month the model covers, e.g. "2025-08")
     pct_change   : e.g. 10 for +10%, -25 for -25%
     zips         : limit the results to these zip codes (None = all)
     changed_zips : apply the LIHEAP change only to these zips (None = all shown zips)
