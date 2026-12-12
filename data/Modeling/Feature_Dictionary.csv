@@ -31,7 +31,10 @@ CalFresh_yoy_change_lag1,Temporal,Year-over-year change using past values only (
 FoodBank_lag1,Temporal,Last month's food bank pounds; persistence baseline,0 + _missing flag
 FoodBank_same_month_last_year,Temporal,Seasonal baseline 12 months earlier,0 + _missing flag
 FoodBank_yoy_change_lag1,Temporal,Year-over-year change using past values only (t-1 vs t-13),0 + _missing flag
+CalFresh_Policy_Active,Policy,Any CalFresh policy in effect that month,None
+LIHEAP_Policy_Active,Policy,Any LIHEAP policy in effect that month,None
 FoodBank_Policy_Active,Policy,Any food bank policy in effect that month,None
+Any_Policy_Active,Policy,Any program's policy in effect that month,None
 CalFresh_Policy_Change,Policy,CalFresh policy changed that month,None
 LIHEAP_Policy_Change,Policy,LIHEAP policy changed that month,None
 FoodBank_Policy_Change,Policy,Food bank policy changed that month,None
