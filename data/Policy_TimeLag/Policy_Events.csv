@@ -15,12 +15,16 @@ ABAWD time limit resumes; student exemptions end,FoodBank,eligibility,2023-07,20
 Fiscal Responsibility Act ABAWD changes,CalFresh,eligibility,2023-09,2024-10,uncertain,Age limit rises 49 to 54 (restriction) but new exemptions added (expansion)
 One Big Beautiful Bill Act,CalFresh,eligibility,2025-07,2025-09,decrease,Work rules extended to ages 18-64; exemptions removed
 One Big Beautiful Bill Act,FoodBank,eligibility,2025-07,2025-09,increase,People losing CalFresh turn to food banks
-CARES Act LIHEAP supplement ($900M),LIHEAP,funding,2020-04,2020-09,increase,FY2020 supplemental funding
+Federal shutdown: November SNAP benefits disrupted,CalFresh,emergency_provision,2025-11,2025-11,decrease,"November benefits delayed or partial during the Oct 1 - Nov 12, 2025 federal shutdown"
+Federal shutdown: November SNAP benefits disrupted,FoodBank,emergency_provision,2025-11,2025-11,increase,Households without SNAP benefits turn to food banks
+CARES Act LIHEAP supplement ($900M),LIHEAP,funding,2020-03,2021-02,increase,FY2020 supplemental funding (signed March 2020); extra federal funding continues until ARPA in March 2021
 CPUC utility shutoff moratorium,LIHEAP,emergency_provision,2020-03,2021-09,decrease,No shutoff threat reduces urgent applications
 ARPA LIHEAP supplement ($4.5B),LIHEAP,funding,2021-03,2022-09,increase,Supplemental funding available through FY2022
 Shutoff moratorium ends; payment plans,LIHEAP,emergency_provision,2021-10,2021-12,increase,Shutoffs possible again for households with arrears
 IIJA LIHEAP funding (+$100M/yr),LIHEAP,funding,2021-11,2022-01,increase,Added annual funding FY2022-FY2026
 FY2023 LIHEAP funding ($6.1B),LIHEAP,funding,2022-10,2023-09,increase,"Highest regular-year funding, incl. $2B supplemental"
 CAPP round 2 utility debt credits,LIHEAP,funding,2022-11,2023-01,decrease,"Arrears cleared, reducing need for bill help"
-FY2024 LIHEAP funding cut to $4.125B,LIHEAP,funding,2023-10,2023-12,decrease,Less funding for assistance
+FY2024 LIHEAP funding cut to $4.125B,LIHEAP,funding,2023-10,2025-09,decrease,Funding fell from $6.1B (FY2023) to $4.125B and stayed at that level through FY2025
 Federal LIHEAP staff dismissed; FY2025 funds held,LIHEAP,funding,2025-04,2025-05,decrease,"Payments to states delayed until May 1, 2025"
+One Big Beautiful Bill Act (LIHEAP-SUA link),LIHEAP,eligibility,2025-07,2025-09,decrease,A LIHEAP payment no longer qualifies most households for the higher SNAP utility allowance
+Federal shutdown: FY2026 LIHEAP funds delayed,LIHEAP,funding,2025-10,2025-11,decrease,"Annual LIHEAP awards held during the Oct 1 - Nov 12, 2025 shutdown; $3.6B released Nov 28, 2025"
