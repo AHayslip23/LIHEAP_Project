@@ -675,7 +675,7 @@ Zip Code,Month Year,Enrollment_Count,Is_Negative,Outlier
 92019,2023-06,14,False,False
 92019,2023-07,14,False,False
 92019,2023-08,14,False,False
-92019,2023-09,14,False,False
+92019,2023-09,13,False,False
 92019,2023-10,15,False,False
 92019,2023-11,19,False,False
 92019,2023-12,39,False,True
@@ -688,7 +688,7 @@ Zip Code,Month Year,Enrollment_Count,Is_Negative,Outlier
 92019,2024-07,11,False,False
 92019,2024-08,6,False,False
 92019,2024-09,11,False,False
-92019,2024-10,7,False,False
+92019,2024-10,6,False,False
 92019,2024-11,5,False,False
 92019,2024-12,14,False,False
 92019,2025-01,9,False,False
@@ -1199,7 +1199,7 @@ Zip Code,Month Year,Enrollment_Count,Is_Negative,Outlier
 92061,2023-09,1,False,False
 92061,2023-10,1,False,False
 92061,2024-01,1,False,False
-92061,2024-02,4,False,False
+92061,2024-02,3,False,False
 92061,2024-03,2,False,False
 92061,2024-05,1,False,False
 92061,2024-11,1,False,False

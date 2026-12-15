@@ -1,111 +1,111 @@
 Zip_Code,City,LIHEAP_Cluster,LIHEAP_p,CalFresh_Cluster,CalFresh_p,FoodBank_Cluster,FoodBank_p,Combined_Cluster,Combined_p,Hot_In,Cold_In
-91901,Alpine,Not significant,0.26,Low outlier (Low-High),0.003,Not significant,0.084,Low outlier (Low-High),0.006,,
-91902,Bonita,Not significant,0.054,Not significant,0.27,Not significant,0.482,Not significant,0.477,,
-91905,Boulevard,Not significant,0.104,Not significant,0.093,Not significant,0.091,Hot spot (High-High),0.02,,
-91906,Campo,Not significant,0.142,Hot spot (High-High),0.007,Not significant,0.053,Not significant,0.057,CalFresh,
-91910,Chula Vista,Not significant,0.08,Not significant,0.212,Not significant,0.436,Not significant,0.496,,
-91911,Chula Vista,Not significant,0.116,Not significant,0.318,Not significant,0.293,Not significant,0.333,,
-91913,Chula Vista,Not significant,0.053,Not significant,0.395,Not significant,0.177,Not significant,0.283,,
-91914,Chula Vista,Not significant,0.148,Not significant,0.401,Not significant,0.422,Not significant,0.345,,
-91915,Chula Vista,Cold spot (Low-Low),0.046,Not significant,0.285,Not significant,0.258,Not significant,0.173,,LIHEAP
-91916,Descanso,Not significant,0.321,Not significant,0.456,Not significant,0.152,Not significant,0.153,,
-91917,Dulzura,No data,,Hot spot (High-High),0.021,Not significant,0.081,Not significant,0.228,CalFresh,
-91931,Guatay,No data,,Not significant,0.467,Not significant,0.209,Not significant,0.257,,
-91932,Imperial Beach,Not significant,0.094,Not significant,0.325,Not significant,0.325,Not significant,0.303,,
-91934,Jacumba,Not significant,0.07,Hot spot (High-High),0.03,Not significant,0.064,Hot spot (High-High),0.036,CalFresh,
-91935,Jamul,Not significant,0.224,Not significant,0.233,Not significant,0.402,Not significant,0.462,,
-91941,La Mesa,Not significant,0.262,Not significant,0.06,Not significant,0.454,Low outlier (Low-High),0.004,,
-91942,La Mesa,Not significant,0.318,Not significant,0.263,Not significant,0.118,Not significant,0.321,,
-91945,Lemon Grove,Not significant,0.479,Not significant,0.133,Not significant,0.389,Not significant,0.153,,
+91901,Alpine,Not significant,0.064,Low outlier (Low-High),0.003,Not significant,0.055,Not significant,0.112,,
+91902,Bonita,Not significant,0.385,Not significant,0.27,Not significant,0.458,Not significant,0.304,,
+91905,Boulevard,High outlier (High-Low),0.041,Not significant,0.093,Not significant,0.07,Not significant,0.302,,
+91906,Campo,Cold spot (Low-Low),0.048,Hot spot (High-High),0.007,Hot spot (High-High),0.006,Not significant,0.367,CalFresh + FoodBank,LIHEAP
+91910,Chula Vista,Not significant,0.387,Not significant,0.212,Not significant,0.492,Not significant,0.383,,
+91911,Chula Vista,Not significant,0.431,Not significant,0.318,Not significant,0.279,Not significant,0.498,,
+91913,Chula Vista,Not significant,0.3,Not significant,0.395,Not significant,0.097,Not significant,0.364,,
+91914,Chula Vista,Not significant,0.357,Not significant,0.401,Not significant,0.215,Not significant,0.36,,
+91915,Chula Vista,High outlier (High-Low),0.047,Not significant,0.285,Not significant,0.294,Not significant,0.198,,
+91916,Descanso,Cold spot (Low-Low),0.011,Not significant,0.456,Not significant,0.117,Not significant,0.355,,LIHEAP
+91917,Dulzura,Not significant,0.099,Hot spot (High-High),0.021,No data,,Not significant,0.431,CalFresh,
+91931,Guatay,Not significant,0.163,Not significant,0.467,Not significant,0.197,Not significant,0.377,,
+91932,Imperial Beach,Not significant,0.319,Not significant,0.325,Not significant,0.219,Not significant,0.403,,
+91934,Jacumba,Not significant,0.317,Hot spot (High-High),0.03,Not significant,0.076,Not significant,0.066,CalFresh,
+91935,Jamul,Not significant,0.342,Not significant,0.233,Not significant,0.16,Not significant,0.5,,
+91941,La Mesa,Hot spot (High-High),0.035,Not significant,0.06,Not significant,0.32,Hot spot (High-High),0.003,LIHEAP,
+91942,La Mesa,Not significant,0.062,Not significant,0.263,Not significant,0.107,Not significant,0.149,,
+91945,Lemon Grove,Not significant,0.128,Not significant,0.133,Not significant,0.472,Hot spot (High-High),0.046,,
 91948,Mount Laguna,No data,,No data,,No data,,No data,,,
-91950,National City,Cold spot (Low-Low),0.045,Not significant,0.157,Not significant,0.086,Not significant,0.468,,LIHEAP
-91962,Pine Valley,Not significant,0.098,Not significant,0.06,Not significant,0.059,Low outlier (Low-High),0.002,,
-91963,Potrero,No data,,Hot spot (High-High),0.039,Not significant,0.189,Not significant,0.222,CalFresh,
-91977,Spring Valley,Not significant,0.367,Not significant,0.232,Not significant,0.375,Not significant,0.219,,
-91978,Spring Valley,Not significant,0.149,Not significant,0.47,Not significant,0.416,Not significant,0.461,,
+91950,National City,Not significant,0.245,Not significant,0.157,Not significant,0.193,Not significant,0.33,,
+91962,Pine Valley,Not significant,0.099,Not significant,0.06,No data,,Not significant,0.083,,
+91963,Potrero,Not significant,0.066,Hot spot (High-High),0.039,Not significant,0.237,Not significant,0.403,CalFresh,
+91977,Spring Valley,Not significant,0.204,Not significant,0.232,Not significant,0.418,Not significant,0.143,,
+91978,Spring Valley,Not significant,0.434,Not significant,0.47,Not significant,0.377,Not significant,0.454,,
 91980,Tecate,No data,,No data,,No data,,No data,,,
-92003,Bonsall,Not significant,0.125,Not significant,0.241,Not significant,0.327,Not significant,0.297,,
-92004,Borrego Springs,Not significant,0.082,Not significant,0.187,Not significant,0.14,Hot spot (High-High),0.025,,
-92007,Cardiff by the Sea,Not significant,0.092,Cold spot (Low-Low),0.001,Not significant,0.173,Cold spot (Low-Low),0.009,,CalFresh
-92008,Carlsbad,Not significant,0.169,Cold spot (Low-Low),0.022,Not significant,0.124,Not significant,0.054,,CalFresh
-92009,Carlsbad,Cold spot (Low-Low),0.014,Cold spot (Low-Low),0.004,Not significant,0.126,Cold spot (Low-Low),0.011,,LIHEAP + CalFresh
-92010,Carlsbad,Not significant,0.052,Cold spot (Low-Low),0.009,Cold spot (Low-Low),0.024,Cold spot (Low-Low),0.018,,CalFresh + FoodBank
-92011,Carlsbad,Cold spot (Low-Low),0.01,Cold spot (Low-Low),0.004,Not significant,0.248,Cold spot (Low-Low),0.022,,LIHEAP + CalFresh
-92014,Del Mar,Not significant,0.334,Cold spot (Low-Low),0.002,Not significant,0.074,Cold spot (Low-Low),0.04,,CalFresh
-92019,El Cajon,Not significant,0.366,Not significant,0.146,Not significant,0.41,Not significant,0.09,,
-92020,El Cajon,Not significant,0.491,Not significant,0.241,Not significant,0.395,Not significant,0.19,,
-92021,El Cajon,Not significant,0.275,Not significant,0.181,Not significant,0.5,Not significant,0.33,,
-92024,Encinitas,Not significant,0.351,Cold spot (Low-Low),0.001,Cold spot (Low-Low),0.001,Cold spot (Low-Low),0.001,,CalFresh + FoodBank
-92025,Escondido,Not significant,0.09,Not significant,0.08,Not significant,0.208,Not significant,0.102,,
-92026,Escondido,Not significant,0.406,Not significant,0.269,Not significant,0.347,Not significant,0.361,,
-92027,Escondido,Low outlier (Low-High),0.006,Not significant,0.379,Not significant,0.19,Not significant,0.194,,
-92028,Fallbrook,Not significant,0.296,Not significant,0.343,Not significant,0.496,Not significant,0.295,,
-92029,Escondido,Not significant,0.324,Cold spot (Low-Low),0.004,Cold spot (Low-Low),0.027,Cold spot (Low-Low),0.021,,CalFresh + FoodBank
-92036,Julian,Hot spot (High-High),0.004,Not significant,0.111,Not significant,0.079,Hot spot (High-High),0.02,LIHEAP,
-92037,La Jolla,Not significant,0.109,Not significant,0.081,Low outlier (Low-High),0.04,Not significant,0.16,,
-92040,Lakeside,Not significant,0.225,Not significant,0.451,Not significant,0.362,Not significant,0.428,,
-92054,Oceanside,Not significant,0.102,Cold spot (Low-Low),0.035,Not significant,0.393,Not significant,0.147,,CalFresh
-92055,Camp Pendleton,No data,,No data,,Not significant,0.467,No data,,,
-92056,Oceanside,Not significant,0.211,Not significant,0.153,Not significant,0.26,Not significant,0.401,,
-92057,Oceanside,Not significant,0.171,Not significant,0.143,Not significant,0.494,Not significant,0.443,,
-92058,Oceanside,Not significant,0.488,Not significant,0.341,Not significant,0.301,Not significant,0.446,,
-92059,Pala,Not significant,0.065,Not significant,0.493,Not significant,0.169,Not significant,0.291,,
-92060,Palomar Mountain,Hot spot (High-High),0.001,Not significant,0.078,Low outlier (Low-High),0.036,Low outlier (Low-High),0.001,LIHEAP,
-92061,Pauma Valley,Hot spot (High-High),0.039,Not significant,0.442,Not significant,0.486,Not significant,0.259,LIHEAP,
-92064,Poway,Cold spot (Low-Low),0.022,Not significant,0.14,Not significant,0.12,Not significant,0.057,,LIHEAP
-92065,Ramona,Not significant,0.061,Not significant,0.28,Not significant,0.138,Not significant,0.182,,
+92003,Bonsall,Not significant,0.477,Not significant,0.241,Not significant,0.162,Not significant,0.405,,
+92004,Borrego Springs,Not significant,0.402,Not significant,0.187,Not significant,0.182,Not significant,0.155,,
+92007,Cardiff by the Sea,Cold spot (Low-Low),0.005,Cold spot (Low-Low),0.001,No data,,Cold spot (Low-Low),0.002,,LIHEAP + CalFresh
+92008,Carlsbad,Not significant,0.484,Cold spot (Low-Low),0.022,Cold spot (Low-Low),0.038,Not significant,0.124,,CalFresh + FoodBank
+92009,Carlsbad,Not significant,0.197,Cold spot (Low-Low),0.004,Not significant,0.167,Not significant,0.056,,CalFresh
+92010,Carlsbad,Not significant,0.401,Cold spot (Low-Low),0.009,Not significant,0.053,Not significant,0.066,,CalFresh
+92011,Carlsbad,Not significant,0.16,Cold spot (Low-Low),0.004,Not significant,0.082,Cold spot (Low-Low),0.036,,CalFresh
+92014,Del Mar,Cold spot (Low-Low),0.002,Cold spot (Low-Low),0.002,No data,,Cold spot (Low-Low),0.003,,LIHEAP + CalFresh
+92019,El Cajon,Not significant,0.227,Not significant,0.146,Not significant,0.4,Not significant,0.085,,
+92020,El Cajon,Not significant,0.099,Not significant,0.241,Not significant,0.143,Not significant,0.12,,
+92021,El Cajon,Not significant,0.313,Not significant,0.181,Not significant,0.23,Not significant,0.308,,
+92024,Encinitas,Cold spot (Low-Low),0.008,Cold spot (Low-Low),0.001,Cold spot (Low-Low),0.001,Cold spot (Low-Low),0.001,,LIHEAP + CalFresh + FoodBank
+92025,Escondido,Not significant,0.395,Not significant,0.08,Not significant,0.138,Not significant,0.217,,
+92026,Escondido,Not significant,0.414,Not significant,0.269,Not significant,0.15,Not significant,0.304,,
+92027,Escondido,Hot spot (High-High),0.024,Not significant,0.379,Not significant,0.27,Not significant,0.114,LIHEAP,
+92028,Fallbrook,Not significant,0.443,Not significant,0.343,Not significant,0.169,Not significant,0.381,,
+92029,Escondido,Not significant,0.127,Cold spot (Low-Low),0.004,Cold spot (Low-Low),0.006,Cold spot (Low-Low),0.01,,CalFresh + FoodBank
+92036,Julian,Not significant,0.108,Not significant,0.111,Not significant,0.182,Not significant,0.1,,
+92037,La Jolla,Cold spot (Low-Low),0.005,Not significant,0.081,Low outlier (Low-High),0.029,Cold spot (Low-Low),0.046,,LIHEAP
+92040,Lakeside,Not significant,0.264,Not significant,0.451,Not significant,0.477,Not significant,0.477,,
+92054,Oceanside,Not significant,0.244,Cold spot (Low-Low),0.035,Not significant,0.153,Not significant,0.128,,CalFresh
+92055,Camp Pendleton,Not significant,0.453,No data,,Not significant,0.317,Not significant,0.446,,
+92056,Oceanside,Not significant,0.341,Not significant,0.153,Not significant,0.233,Not significant,0.376,,
+92057,Oceanside,Not significant,0.287,Not significant,0.143,Not significant,0.186,Not significant,0.297,,
+92058,Oceanside,Not significant,0.477,Not significant,0.341,Not significant,0.129,Not significant,0.256,,
+92059,Pala,Not significant,0.261,Not significant,0.493,Not significant,0.194,Not significant,0.175,,
+92060,Palomar Mountain,Hot spot (High-High),0.012,Not significant,0.078,No data,,Hot spot (High-High),0.004,LIHEAP,
+92061,Pauma Valley,Not significant,0.245,Not significant,0.442,Not significant,0.476,Not significant,0.253,,
+92064,Poway,Not significant,0.256,Not significant,0.14,Cold spot (Low-Low),0.02,Not significant,0.108,,FoodBank
+92065,Ramona,Low outlier (Low-High),0.046,Not significant,0.28,Not significant,0.252,Not significant,0.125,,
 92066,Ranchita,No data,,No data,,No data,,No data,,,
-92067,Rancho Santa Fe,Not significant,0.224,Cold spot (Low-Low),0.001,Cold spot (Low-Low),0.001,Cold spot (Low-Low),0.001,,CalFresh + FoodBank
-92069,San Marcos,Not significant,0.096,Not significant,0.133,Not significant,0.162,Not significant,0.185,,
-92070,Santa Ysabel,Hot spot (High-High),0.01,Not significant,0.435,Not significant,0.303,Not significant,0.133,LIHEAP,
-92071,Santee,Not significant,0.282,Not significant,0.453,Not significant,0.131,Not significant,0.28,,
-92075,Solana Beach,Not significant,0.114,Cold spot (Low-Low),0.001,Cold spot (Low-Low),0.008,Cold spot (Low-Low),0.003,,CalFresh + FoodBank
-92078,San Marcos,Cold spot (Low-Low),0.014,Cold spot (Low-Low),0.023,Not significant,0.163,Not significant,0.053,,LIHEAP + CalFresh
-92081,Vista,Cold spot (Low-Low),0.044,Cold spot (Low-Low),0.044,Not significant,0.227,Not significant,0.115,,LIHEAP + CalFresh
-92082,Valley Center,Not significant,0.055,Not significant,0.339,Not significant,0.17,Not significant,0.095,,
-92083,Vista,Not significant,0.088,Not significant,0.126,Not significant,0.198,Not significant,0.177,,
-92084,Vista,Not significant,0.222,Not significant,0.17,Not significant,0.396,Not significant,0.5,,
-92086,Warner Springs,Hot spot (High-High),0.001,Not significant,0.118,Not significant,0.058,Hot spot (High-High),0.022,LIHEAP,
-92091,Rancho Santa Fe,Not significant,0.063,Cold spot (Low-Low),0.002,Not significant,0.083,Cold spot (Low-Low),0.002,,CalFresh
-92093,La Jolla,No data,,Not significant,0.21,No data,,No data,,,
+92067,Rancho Santa Fe,Cold spot (Low-Low),0.004,Cold spot (Low-Low),0.001,Cold spot (Low-Low),0.006,Cold spot (Low-Low),0.001,,LIHEAP + CalFresh + FoodBank
+92069,San Marcos,Not significant,0.437,Not significant,0.133,Not significant,0.161,Not significant,0.348,,
+92070,Santa Ysabel,Not significant,0.417,Not significant,0.435,Not significant,0.238,Not significant,0.131,,
+92071,Santee,Not significant,0.351,Not significant,0.453,Not significant,0.137,Not significant,0.488,,
+92075,Solana Beach,Cold spot (Low-Low),0.006,Cold spot (Low-Low),0.001,No data,,Cold spot (Low-Low),0.001,,LIHEAP + CalFresh
+92078,San Marcos,Not significant,0.218,Cold spot (Low-Low),0.023,Not significant,0.147,Not significant,0.134,,CalFresh
+92081,Vista,Not significant,0.357,Cold spot (Low-Low),0.044,Not significant,0.065,Not significant,0.182,,CalFresh
+92082,Valley Center,Not significant,0.131,Not significant,0.339,Not significant,0.162,Hot spot (High-High),0.044,,
+92083,Vista,Not significant,0.433,Not significant,0.126,Not significant,0.257,Not significant,0.404,,
+92084,Vista,Not significant,0.448,Not significant,0.17,Not significant,0.129,Not significant,0.489,,
+92086,Warner Springs,Low outlier (Low-High),0.024,Not significant,0.118,Not significant,0.067,Hot spot (High-High),0.031,,
+92091,Rancho Santa Fe,Cold spot (Low-Low),0.01,Cold spot (Low-Low),0.002,No data,,Cold spot (Low-Low),0.003,,LIHEAP + CalFresh
+92093,La Jolla,Cold spot (Low-Low),0.021,Not significant,0.21,No data,,Not significant,0.198,,LIHEAP
 92096,San Marcos,No data,,No data,,No data,,No data,,,
-92101,San Diego,Not significant,0.287,Not significant,0.467,Not significant,0.104,Not significant,0.283,,
-92102,San Diego,Not significant,0.194,Not significant,0.055,Not significant,0.486,Hot spot (High-High),0.032,,
-92103,San Diego,Not significant,0.219,Not significant,0.457,Not significant,0.336,Not significant,0.185,,
-92104,San Diego,Not significant,0.189,Not significant,0.173,Not significant,0.494,Not significant,0.089,,
-92105,San Diego,Not significant,0.312,Not significant,0.153,Not significant,0.328,Not significant,0.098,,
-92106,San Diego,Not significant,0.454,Not significant,0.481,Not significant,0.383,Not significant,0.411,,
-92107,San Diego,Cold spot (Low-Low),0.02,Not significant,0.085,Not significant,0.355,Not significant,0.075,,LIHEAP
-92108,San Diego,Not significant,0.4,Not significant,0.25,Not significant,0.217,Not significant,0.485,,
-92109,San Diego,Cold spot (Low-Low),0.003,Not significant,0.086,Not significant,0.165,Cold spot (Low-Low),0.036,,LIHEAP
-92110,San Diego,Not significant,0.386,Not significant,0.203,Cold spot (Low-Low),0.027,Not significant,0.155,,FoodBank
-92111,San Diego,Not significant,0.482,Not significant,0.284,Not significant,0.276,Not significant,0.39,,
-92113,San Diego,Not significant,0.496,Not significant,0.137,Not significant,0.494,Not significant,0.177,,
-92114,San Diego,Not significant,0.245,Hot spot (High-High),0.027,Not significant,0.444,Hot spot (High-High),0.006,CalFresh,
-92115,San Diego,Not significant,0.19,Not significant,0.22,Not significant,0.344,Not significant,0.076,,
-92116,San Diego,Not significant,0.119,Not significant,0.216,Not significant,0.32,Not significant,0.151,,
-92117,San Diego,Not significant,0.184,Not significant,0.244,Not significant,0.107,Not significant,0.16,,
-92118,Coronado,Not significant,0.443,Not significant,0.053,Not significant,0.485,Not significant,0.066,,
-92119,San Diego,Not significant,0.479,Not significant,0.48,Not significant,0.233,Not significant,0.486,,
-92120,San Diego,Not significant,0.179,Not significant,0.443,Not significant,0.128,Not significant,0.337,,
-92121,San Diego,Cold spot (Low-Low),0.002,Cold spot (Low-Low),0.002,High outlier (High-Low),0.009,High outlier (High-Low),0.001,,LIHEAP + CalFresh
-92122,San Diego,Not significant,0.135,Not significant,0.154,Not significant,0.09,Not significant,0.168,,
-92123,San Diego,Not significant,0.208,Not significant,0.411,High outlier (High-Low),0.029,Not significant,0.451,,
-92124,San Diego,Not significant,0.396,Not significant,0.253,Not significant,0.149,Not significant,0.375,,
-92126,San Diego,Not significant,0.109,Cold spot (Low-Low),0.029,Not significant,0.065,Not significant,0.105,,CalFresh
-92127,San Diego,Not significant,0.105,Cold spot (Low-Low),0.001,Cold spot (Low-Low),0.019,Cold spot (Low-Low),0.002,,CalFresh + FoodBank
-92128,San Diego,Cold spot (Low-Low),0.036,Cold spot (Low-Low),0.02,Not significant,0.13,Cold spot (Low-Low),0.023,,LIHEAP + CalFresh
-92129,San Diego,Cold spot (Low-Low),0.044,Cold spot (Low-Low),0.01,Not significant,0.092,Cold spot (Low-Low),0.021,,LIHEAP + CalFresh
-92130,San Diego,Not significant,0.11,Cold spot (Low-Low),0.005,Not significant,0.089,Cold spot (Low-Low),0.04,,CalFresh
-92131,San Diego,Cold spot (Low-Low),0.005,Cold spot (Low-Low),0.039,Not significant,0.116,Cold spot (Low-Low),0.025,,LIHEAP + CalFresh
+92101,San Diego,Not significant,0.402,Not significant,0.467,Not significant,0.289,Not significant,0.484,,
+92102,San Diego,Hot spot (High-High),0.029,Not significant,0.055,Not significant,0.456,Hot spot (High-High),0.004,LIHEAP,
+92103,San Diego,Low outlier (Low-High),0.043,Not significant,0.457,Not significant,0.173,Not significant,0.117,,
+92104,San Diego,Hot spot (High-High),0.024,Not significant,0.173,Not significant,0.472,Hot spot (High-High),0.024,LIHEAP,
+92105,San Diego,Not significant,0.053,Not significant,0.153,Not significant,0.344,Hot spot (High-High),0.019,,
+92106,San Diego,Not significant,0.345,Not significant,0.481,Not significant,0.366,Not significant,0.327,,
+92107,San Diego,Not significant,0.133,Not significant,0.085,Not significant,0.14,Not significant,0.093,,
+92108,San Diego,Not significant,0.1,Not significant,0.25,Not significant,0.176,Not significant,0.18,,
+92109,San Diego,Not significant,0.141,Not significant,0.086,Not significant,0.096,Not significant,0.088,,
+92110,San Diego,Not significant,0.195,Not significant,0.203,Cold spot (Low-Low),0.014,Not significant,0.224,,FoodBank
+92111,San Diego,Not significant,0.222,Not significant,0.284,Not significant,0.324,Not significant,0.421,,
+92113,San Diego,Not significant,0.224,Not significant,0.137,Not significant,0.247,Not significant,0.056,,
+92114,San Diego,Low outlier (Low-High),0.015,Hot spot (High-High),0.027,Not significant,0.218,Hot spot (High-High),0.001,CalFresh,
+92115,San Diego,Hot spot (High-High),0.006,Not significant,0.22,Not significant,0.439,Hot spot (High-High),0.015,LIHEAP,
+92116,San Diego,Hot spot (High-High),0.01,Not significant,0.216,Not significant,0.307,Not significant,0.064,LIHEAP,
+92117,San Diego,Not significant,0.291,Not significant,0.244,Not significant,0.148,Not significant,0.311,,
+92118,Coronado,Not significant,0.279,Not significant,0.053,No data,,Low outlier (Low-High),0.011,,
+92119,San Diego,Not significant,0.122,Not significant,0.48,Not significant,0.207,Not significant,0.229,,
+92120,San Diego,Hot spot (High-High),0.024,Not significant,0.443,Not significant,0.136,Not significant,0.148,LIHEAP,
+92121,San Diego,Cold spot (Low-Low),0.004,Cold spot (Low-Low),0.002,High outlier (High-Low),0.012,High outlier (High-Low),0.003,,LIHEAP + CalFresh
+92122,San Diego,Not significant,0.066,Not significant,0.154,No data,,Not significant,0.143,,
+92123,San Diego,Not significant,0.071,Not significant,0.411,Not significant,0.213,Not significant,0.248,,
+92124,San Diego,Not significant,0.125,Not significant,0.253,Not significant,0.143,Not significant,0.434,,
+92126,San Diego,Cold spot (Low-Low),0.034,Cold spot (Low-Low),0.029,Not significant,0.071,Not significant,0.068,,LIHEAP + CalFresh
+92127,San Diego,Not significant,0.124,Cold spot (Low-Low),0.001,Cold spot (Low-Low),0.001,Cold spot (Low-Low),0.004,,CalFresh + FoodBank
+92128,San Diego,Not significant,0.307,Cold spot (Low-Low),0.02,Cold spot (Low-Low),0.036,Cold spot (Low-Low),0.046,,CalFresh + FoodBank
+92129,San Diego,Not significant,0.128,Cold spot (Low-Low),0.01,Not significant,0.123,Cold spot (Low-Low),0.017,,CalFresh
+92130,San Diego,Cold spot (Low-Low),0.024,Cold spot (Low-Low),0.005,Not significant,0.097,Cold spot (Low-Low),0.008,,LIHEAP + CalFresh
+92131,San Diego,Not significant,0.064,Cold spot (Low-Low),0.039,Not significant,0.061,Cold spot (Low-Low),0.04,,CalFresh
 92134,San Diego,No data,,No data,,No data,,No data,,,
 92135,San Diego,No data,,No data,,No data,,No data,,,
-92136,San Diego,No data,,No data,,Not significant,0.315,No data,,,
-92139,San Diego,Not significant,0.14,Not significant,0.148,Not significant,0.369,Not significant,0.279,,
-92140,San Diego,No data,,No data,,Not significant,0.449,No data,,,
-92145,San Diego,No data,,No data,,Not significant,0.129,No data,,,
-92154,San Diego,Not significant,0.086,Not significant,0.067,Not significant,0.295,Not significant,0.486,,
+92136,San Diego,Not significant,0.499,No data,,No data,,No data,,,
+92139,San Diego,Not significant,0.425,Not significant,0.148,Not significant,0.33,Not significant,0.136,,
+92140,San Diego,Not significant,0.194,No data,,No data,,No data,,,
+92145,San Diego,Not significant,0.349,No data,,No data,,No data,,,
+92154,San Diego,Not significant,0.348,Not significant,0.067,Not significant,0.478,Not significant,0.151,,
 92155,San Diego,No data,,No data,,No data,,No data,,,
 92161,San Diego,No data,,No data,,No data,,No data,,,
-92173,San Ysidro,Not significant,0.273,Not significant,0.207,Not significant,0.453,Not significant,0.5,,
+92173,San Ysidro,Not significant,0.499,Not significant,0.207,Not significant,0.248,Not significant,0.48,,
 92182,San Diego,No data,,No data,,No data,,No data,,,
