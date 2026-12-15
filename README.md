@@ -13,7 +13,8 @@ A San Diego Data Science Alliance project. The final write-ups are [`reports/Cor
 - Correlations held through every policy change from 2023 to 2025 and when any single month was dropped.
 - Per household, correlations fall by 0.14–0.17 for CalFresh and 0.08–0.10 for food bank but stay moderate (ρ ≈ 0.51 and ≈ 0.34).
 - The food bank link holds in high-poverty zip codes (ρ = 0.56) and disappears in low-poverty ones (ρ = −0.06); CalFresh correlations are similar in every demographic tier (ρ 0.50–0.68).
-- For one-month-ahead forecasts (trained on 2023–2024, tested on January–August 2025), repeating last month's value beats every model: 1.4% error for CalFresh vs 1.7% for the best model, and 10.4% for food bank vs 11.4%. Policy indicators do not reliably improve accuracy, and LIHEAP adds little beyond last month's value.
+- For one-month-ahead forecasts (trained on 2023–2024, tested on January–August 2025), repeating last month's value beats every model on the same zip-months: 1.4% error for CalFresh vs 1.7% for the best model (linear regression), and 10.4% for food bank vs 10.8%. For food bank, cross-validation could not separate the models, and its pick (a random forest) was the least accurate on the test months. LIHEAP adds only a small signal beyond last month's value, mostly about *which* zip codes need more assistance.
+- Policy indicators never improved forecast accuracy: adding them made test error worse by 0.4–1.5 points in five of six comparisons and left the sixth unchanged. For CalFresh, every model with policy indicators was less accurate in the April and July 2025 policy-change months. The 90% prediction intervals covered 94.7%–98.6% (CalFresh) and 94%–96% (food bank) of test values.
 
 ## Pipeline
 
@@ -89,7 +90,7 @@ While the app is running, saved code changes appear after clicking **Rerun** in 
 - `.streamlit/config.toml`: dashboard theme (Data Science Alliance colors and font); a copy in `app/.streamlit/` applies when running from `app/`
 - `.devcontainer/devcontainer.json`: GitHub Codespaces / VS Code dev container that opens `README.md` and `app/Home.py` and starts the dashboard on port 8501
 - `documentation/`: `LIHEAP_Dashboard_TechnicalDocumentation.docx` (code location, architecture, data pipeline, dependencies, deployment, testing, known issues) and `LIHEAP_Dashboard_UserGuide.docx`
-- `docs/images/`: dashboard screenshots used in the user guide
+- `docs/images/`: dashboard screenshots and the architecture diagram used in the user guide and technical documentation
 - `test_dashboard.py`: automated check that every dashboard page loads and responds to its filters (`python test_dashboard.py`)
 - `data/`: the CSV, Excel and GeoJSON datasets the notebooks read and write, grouped by source and stage:
   - `LIHEAP/`, `CalFresh/`, `Food Bank/`: raw and cleaned program data
@@ -108,7 +109,7 @@ While the app is running, saved code changes appear after clicking **Rerun** in 
   - `TimeLag_Methodology.pdf`: time-lag approach
   - `Geographic_Disparity_Report.pdf`, `Spatial_Maps_Export.pdf`: spatial analysis and maps
   - `PredictiveModel_EvaluationReport.pdf`: forecasting models (features, model comparison, cross-validation, held-out test, policy and geographic validation)
-  - `LIHEAP_Food_Assistance_Findings.pdf`: findings presentation (14 slides: method, findings, conclusions, next steps and a two-slide appendix of detailed test results)
+  - `LIHEAP and Food Assistance Findings (2023–2025).pdf`: findings presentation (14 slides: method, findings, conclusions, next steps and a two-slide appendix of detailed test results)
 
 ## Setup
 
@@ -134,7 +135,20 @@ CENSUS_API_KEY=your_key_here
 
 ## Changelog
 
-**Dashboard updated for the 2023–2025 data** (uncommitted draft)
+**Commit #64: Dashboard documentation rewritten and model findings aligned**
+- Rewrote the dashboard user guide and technical documentation for the 2023–2025 dashboard (Google Docs in the Deliverables folder; `.docx` copies in `documentation/`): data coverage, the **2023–25** button, the two Huber linear regression models and their accuracy, the policy-indicator finding, pipeline step 15, 42 tests, new known issues (CalFresh and food bank data end in August 2025; the food bank model was chosen on the test months) and the changes through Commit #63. Both use the new screenshots and architecture diagram.
+- `reports/PredictiveModel_EvaluationReport.pdf`: the policy-indicator finding now matches the notebooks (never improved accuracy; worse by 0.4–1.5 points in five of six comparisons), interval coverage is given for all 12 models, and Linear Regression is the recommended cross-check for both targets.
+- Key findings above matched to `Predictive_Modeling_Revised.ipynb` and `Model_Validation.ipynb`.
+
+**Commit #63: Dashboard findings match the final modeling notebooks** (`727b791`)
+- Home key findings and the Forecast "How good is it?" box: adding policy indicators never improved accuracy, and for CalFresh it hurt in the April and July 2025 policy-change months; LIHEAP enrollment adds only a small signal. All 42 checks in `test_dashboard.py` pass.
+- New screenshots in `docs/images/` (sidebar and filters, Forecast, Scenario Analysis, Policy Impact) and a redrawn architecture diagram.
+- `Predictive_Modeling_Revised.ipynb`: the food bank random forest's test-month bias range corrected to −0.04 to +0.07.
+
+**Commit #61: Modeling notebook conclusions rewritten** (`975130a`)
+- `Predictive_Modeling_Revised.ipynb` and `Model_Validation.ipynb`: conclusions, policy-indicator answer and recommendations rewritten for the final results (markdown only).
+
+**Commits #42 and #58: Dashboard updated for the 2023–2025 data** (`ee2b407`, `fd1c723`)
 - `app/utils.py`: LIHEAP is no longer limited to January–July 2023; the panel uses zip-level LIHEAP for January 2023 – December 2025. The time period slider now runs to December 2025, and the **2023** quick-pick is replaced by **2023–25** (January 2023 – August 2025, the months with data for all three programs). Coverage captions on Map, Time Series, Policy Timeline and Policy Impact use one shared note.
 - `app/train_models.py`: both deployed models are now Huber linear regressions without policy indicators (CalFresh alpha 1.0, food bank alpha 0.01), the best models on the held-out January–August 2025 months in `Model_Validation.ipynb`. They are refit on February 2023 – August 2025, and the 90% intervals use expanding-window folds starting from 11 training months (CalFresh ×0.96–×1.05, food bank ×0.73–×1.37).
 - Home: LIHEAP month count and range computed from the data (36 months), model disclaimer, key findings and data sources rewritten for the 2023–2025 results; removed the outdated mention of Download buttons.
