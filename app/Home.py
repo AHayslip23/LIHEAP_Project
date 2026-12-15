@@ -68,10 +68,13 @@ st.markdown(
     "(ρ = −0.07). With only about 25–30 zip codes per group, this is the only group difference that reaches "
     "nominal significance. CalFresh correlations are similar in every demographic group (ρ 0.48–0.68).\n"
     "- CalFresh benefits fell about 39% county-wide when Emergency Allotments ended in April 2023.\n"
-    "- For month-ahead forecasts, last month's value is the strongest predictor and policy indicators do not reliably "
-    "help. On the held-out January–August 2025 months, simply repeating last month's value (1.4% error for CalFresh, "
-    "10.4% for food bank) was slightly more accurate than the deployed models (1.7% and 10.8%), scored on the same "
-    "zip-months.")
+    "- For month-ahead forecasts, last month's value is the strongest predictor. On the held-out January–August 2025 "
+    "months, simply repeating last month's value (1.4% error for CalFresh, 10.4% for food bank) was slightly more "
+    "accurate than the deployed models (1.7% and 10.8%), scored on the same zip-months. LIHEAP enrollment adds only a "
+    "small signal, mostly about which zip codes need more assistance rather than when.\n"
+    "- Adding policy indicators to the forecast models never improved accuracy: it made them worse by 0.4–1.5 points in "
+    "five of six comparisons and left the sixth unchanged. For CalFresh, every model with policy indicators was less "
+    "accurate in the April and July 2025 policy-change months than the same model without them.")
 
 st.subheader("Data sources")
 st.markdown(

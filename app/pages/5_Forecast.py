@@ -68,9 +68,9 @@ k4.metric("“Same as last month” error", f"{TEST_RESULTS[target]['naive']:.1f
                "the same zip-months (those where last month's value is known).")
 st.info(f"**How good is it?** On months it had not seen, the {entry['model_name']} model was off by about "
         f"{TEST_RESULTS[target]['model']:.1f}% per zip code, compared with {TEST_RESULTS[target]['naive']:.1f}% for "
-        "simply repeating last month's value. Last month's value carries most of the prediction, and adding LIHEAP "
-        "enrollment does not improve accuracy for either program. Use these forecasts as a cross-check, not a "
-        "replacement for recent actuals.")
+        "simply repeating last month's value. Last month's value carries most of the prediction, LIHEAP enrollment adds "
+        "only a small signal, and adding policy indicators did not improve accuracy for either program. Use these "
+        "forecasts as a cross-check, not a replacement for recent actuals.")
 
 left, right = st.columns(2)
 with left:
