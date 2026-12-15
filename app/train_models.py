@@ -11,7 +11,8 @@ Model choice (Predictive_Modeling_Revised.ipynb / Model_Validation.ipynb, no pol
 train Feb 2023 - Dec 2024, test Jan - Aug 2025):
   CalFresh: Huber linear regression (alpha 1.0, epsilon 1.1) - best by CV RMSE (0.034) and on test (1.7% MAPE).
   Food bank: Huber linear regression (alpha 0.01, epsilon 1.1) - CV RMSE 0.248, essentially tied with the
-             random forest (0.245), but 11.4% test MAPE vs 18.9%, so the linear model is deployed.
+             random forest (0.245), but 10.8% test MAPE vs 17.2% on the same zip-months as the naive forecast
+             (11.4% vs 18.9% on all test rows), so the linear model is deployed.
 The deployed models are refit on every month with outcome data (Feb 2023 - Aug 2025).
 """
 

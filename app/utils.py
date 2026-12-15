@@ -119,6 +119,10 @@ def load_panel() -> pd.DataFrame:
     # Zip-level LIHEAP covers Jan 2023 - Dec 2025 (98.4% of records map to a county zip since the cleaning rebuild);
     # CalFresh and food bank data end in Aug 2025
     d.loc[d["Month"] < LIHEAP_START, "LIHEAP"] = np.nan
+    # Within the LIHEAP window, a zip-month with no pledges means zero enrollment, not missing data. Filling it
+    # keeps monthly averages from counting only the months with enrollment (same rule as Spatial_Analysis).
+    in_window = d["Month"].between(LIHEAP_START, LIHEAP_END)
+    d.loc[in_window, "LIHEAP"] = d.loc[in_window, "LIHEAP"].fillna(0)
     hh = d["Total_Households"]
     d["Pct_65_Plus"] = 100 * d["Population_65_Plus"] / d["Total_Population"]
     d["Single_Parent_per_1k_HH"] = 1000 * (d["Single_Mother_Households_With_Own_Children_Under18"]

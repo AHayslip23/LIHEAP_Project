@@ -13,9 +13,10 @@ st.title("Forecast: predicting food assistance from LIHEAP and recent history")
 st.write("The model predicts each zip code's CalFresh benefits or food bank pounds for a month using LIHEAP "
          "enrollment over the previous three months, last month's assistance, and census demographics.")
 
-TEST_RESULTS = {  # held-out January-August 2025 (trained on Feb 2023 - Dec 2024), Predictive Model Evaluation Report
+TEST_RESULTS = {  # held-out Jan-Aug 2025 (trained Feb 2023 - Dec 2024), Predictive_Modeling_Revised.ipynb:
+    # linear regression without policy indicators, scored on the same zip-months as the naive forecast
     "CalFresh_Dollars": {"model": 1.7, "naive": 1.4},
-    "FoodBank_Pounds": {"model": 11.4, "naive": 10.4},
+    "FoodBank_Pounds": {"model": 10.8, "naive": 10.4},
 }
 TARGETS = {"CalFresh": "CalFresh_Dollars", "Food bank": "FoodBank_Pounds"}
 
@@ -63,7 +64,8 @@ k3.metric("Typical zip error (held-out test)", f"{TEST_RESULTS[target]['model']:
           help="Average % error per zip on January–August 2025, months the model never saw during evaluation "
                "(it was trained on February 2023 – December 2024).")
 k4.metric("“Same as last month” error", f"{TEST_RESULTS[target]['naive']:.1f}%",
-          help="A simple benchmark: predict each zip's value as last month's value.")
+          help="A simple benchmark: predict each zip's value as last month's value. Both errors are measured on "
+               "the same zip-months (those where last month's value is known).")
 st.info(f"**How good is it?** On months it had not seen, the {entry['model_name']} model was off by about "
         f"{TEST_RESULTS[target]['model']:.1f}% per zip code, compared with {TEST_RESULTS[target]['naive']:.1f}% for "
         "simply repeating last month's value. Last month's value carries most of the prediction, and adding LIHEAP "

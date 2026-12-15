@@ -37,8 +37,9 @@ def span_label(e):
 
 # ---------------------------------------------------------------- timeline, one tab per program
 st.subheader("When each policy was in effect")
-st.caption("Each bar runs from the month a policy took effect to the end of its phase-in. Colour shows which way it "
-           "was expected to push that program. Hover over a bar for the reasoning.")
+st.caption("Bars for policies with a duration (funding years, emergency provisions, waivers) run for as long as "
+           "they were in effect; one-time changes show a 3-month window from the month they took effect. Colour shows "
+           "which way the policy was expected to push that program. Hover over a bar for the reasoning.")
 if ev.empty:
     st.info("No policy changes for these programs in the selected period.")
 else:
@@ -178,7 +179,7 @@ table = details.assign(expected_direction=details["expected_direction"].map(lamb
                        actual=d_actual, change=d_change)[
     ["start_month", "end_month", "program", "policy", "change_type", "expected_direction", "actual", "change",
      "rationale"]].rename(columns={
-        "start_month": "Effective", "end_month": "Phase-in ends", "program": "Program", "policy": "Policy",
+        "start_month": "Effective", "end_month": "In effect until", "program": "Program", "policy": "Policy",
         "change_type": "Type", "expected_direction": "Expected Effect", "actual": "Actual Impact",
         "change": CHANGE_COL, "rationale": "Why"})
 st.dataframe(table.style.map(_shade, subset=["Actual Impact"]).map(_shade_expected, subset=["Expected Effect"]),

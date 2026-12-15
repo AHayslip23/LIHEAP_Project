@@ -84,7 +84,9 @@ st.dataframe(table, width="stretch", hide_index=True,
 
 with st.expander("About this map"):
     st.markdown(
-        "- **Monthly average** = the average of the months in your time period that have data for that zip code.\n"
+        "- **Monthly average** = the average of the months in your time period that have data for that zip code. "
+        "For LIHEAP, a month with no enrollment in a zip code counts as 0, so occasional enrollments are not "
+        "inflated.\n"
         "- **Per household** values divide by the zip's household count (2019–2023 American Community Survey).\n"
         f"- {u.COVERAGE_NOTE}\n"
         "- Food bank months reported as zero pounds are treated as missing.")

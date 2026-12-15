@@ -64,12 +64,14 @@ st.markdown(
     "and food bank pounds moderately (ρ 0.42–0.43). Part of this reflects zip code size: per household, the links are "
     "weaker (ρ ≈ 0.51 for CalFresh, ≈ 0.34 for food bank). LIHEAP shows **where** food assistance is needed more "
     "than **when** it will rise.\n"
-    "- The food bank link holds in high-poverty zip codes (ρ = 0.56) and disappears in low-poverty ones "
-    "(ρ = −0.06). CalFresh correlations are similar in every demographic group (ρ 0.50–0.68).\n"
+    "- The food bank link is moderate in high-poverty zip codes (ρ = 0.56) and absent in low-poverty ones "
+    "(ρ = −0.07). With only about 25–30 zip codes per group, this is the only group difference that reaches "
+    "nominal significance. CalFresh correlations are similar in every demographic group (ρ 0.48–0.68).\n"
     "- CalFresh benefits fell about 39% county-wide when Emergency Allotments ended in April 2023.\n"
     "- For month-ahead forecasts, last month's value is the strongest predictor and policy indicators do not reliably "
     "help. On the held-out January–August 2025 months, simply repeating last month's value (1.4% error for CalFresh, "
-    "10.4% for food bank) was slightly more accurate than the models (1.7% and 11.4%).")
+    "10.4% for food bank) was slightly more accurate than the deployed models (1.7% and 10.8%), scored on the same "
+    "zip-months.")
 
 st.subheader("Data sources")
 st.markdown(

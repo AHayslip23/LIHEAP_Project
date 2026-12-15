@@ -28,7 +28,8 @@ if show_policy:
             "happened; it does not by itself mean the change caused the movement in the chart.")
 
 monthly = panel.groupby("Month")[["LIHEAP", "CalFresh", "FoodBank", "Total_Households"]].sum(min_count=1).reset_index()
-counts = panel.groupby("Month")[["LIHEAP", "CalFresh", "FoodBank"]].count().add_suffix("_zips").reset_index()
+# zips with a value above 0 (LIHEAP months with no enrollment are stored as 0)
+counts = (panel[["LIHEAP", "CalFresh", "FoodBank"]] > 0).groupby(panel["Month"]).sum().add_suffix("_zips").reset_index()
 monthly = monthly.merge(counts, on="Month")
 monthly["Date"] = pd.to_datetime(monthly["Month"])
 
